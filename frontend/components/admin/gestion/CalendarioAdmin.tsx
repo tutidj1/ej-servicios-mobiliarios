@@ -5,6 +5,7 @@ import { supabase } from '@/lib/supabase';
 import { type ResultadoEvento, diasDelRango, fechaLarga, hoyArgentina, pesos, resultadoEvento, sumarDias } from '@/lib/gestion/calculos';
 import { COLOR_ESTADO_EVENTO, type Costo, type EventoConCliente, type Linea, type FilaDisponibilidad, type Item, mensajeError, mostrarStock } from '@/lib/gestion/tipos';
 import { linkWhatsappCliente } from '@/lib/phone';
+import { consultaYaTienePresupuesto } from '@/lib/gestion/consultasPendientes';
 import { type Aviso, TARJETA } from '../estilos';
 import { Encabezado, Mensaje } from '../ui';
 import { type MarcaDia, MiniCalendario, type VistaCal, rangoVisible } from './Calendarios';
@@ -32,7 +33,7 @@ export default function CalendarioAdmin({ onAbrirEvento }: { onAbrirEvento: (id:
   const [items, setItems] = useState<Item[]>([]);
   const [ocupacion, setOcupacion] = useState<FilaDisponibilidad[]>([]);
   const [aviso, setAviso] = useState<Aviso | null>(null);
-  const [consultas, setConsultas] = useState<Consulta[]>([]);
+  const [consultasCargadas, setConsultasCargadas] = useState<Consulta[]>([]);
 
   const { desde, hasta } = useMemo(() => rangoVisible(vista, ancla), [vista, ancla]);
 
@@ -63,7 +64,7 @@ export default function CalendarioAdmin({ onAbrirEvento }: { onAbrirEvento: (id:
       .lte('fecha_evento', hasta)
       .order('fecha_evento');
     if (co.error) {
-      setConsultas([]);
+      setConsultasCargadas([]);
       return;
     }
     const lista = (co.data as Consulta[]) ?? [];
@@ -72,7 +73,7 @@ export default function CalendarioAdmin({ onAbrirEvento }: { onAbrirEvento: (id:
       const cl = await supabase.from('clientes').select('lead_id').in('lead_id', lista.map((c) => c.id));
       yaConvertidas = new Set(((cl.data as { lead_id: string }[]) ?? []).map((c) => c.lead_id));
     }
-    setConsultas(lista.filter((c) => !yaConvertidas.has(c.id)));
+    setConsultasCargadas(lista.filter((c) => !yaConvertidas.has(c.id)));
   }, [desde, hasta]);
 
   useEffect(() => {
@@ -85,6 +86,10 @@ export default function CalendarioAdmin({ onAbrirEvento }: { onAbrirEvento: (id:
       setOcupacion(((data as FilaDisponibilidad[]) ?? []).filter((f) => f.reservado > 0 || f.tentativo > 0));
     });
   }, [dia, eventos, pestana]);
+
+  // Una consulta deja de figurar en rojo cuando ya hay un evento de la misma persona para esa fecha:
+  // ahí pasa a verse como presupuesto (amarillo).
+  const consultas = useMemo(() => consultasCargadas.filter((c) => !consultaYaTienePresupuesto(c, eventos)), [consultasCargadas, eventos]);
 
   // Puntitos por día y cantidad de eventos por mes (vista de año)
   const { marcas, marcasMes } = useMemo(() => {
@@ -163,6 +168,12 @@ export default function CalendarioAdmin({ onAbrirEvento }: { onAbrirEvento: (id:
 
   const delDia = eventos.filter((e) => e.fecha_entrega <= dia && dia <= e.fecha_devolucion);
   const consultasDelDia = consultas.filter((c) => c.fecha_evento === dia);
+  // Respaldo: si una consulta ya se resolvió por otro lado, se marca para que deje de figurar
+  const marcarResuelta = async (id: string) => {
+    const { error } = await supabase.from('cotizaciones').update({ estado: 'confirmado' }).eq('id', id);
+    if (error) setAviso({ tipo: 'error', texto: mensajeError(error, 'No se pudo marcar como resuelta.') });
+    else setConsultasCargadas((prev) => prev.filter((c) => c.id !== id));
+  };
   const nombreItem = (id: string) => items.find((i) => i.id === id)?.nombre ?? '';
 
   return (
@@ -255,6 +266,9 @@ export default function CalendarioAdmin({ onAbrirEvento }: { onAbrirEvento: (id:
                             Escribirle por WhatsApp
                           </a>
                         )}
+                        <button type="button" onClick={() => marcarResuelta(c.id)} className="mt-2 block min-h-[40px] rounded-lg border border-red-300 bg-white px-3 text-xs font-semibold text-red-800">
+                          Ya está resuelta (sacarla del calendario)
+                        </button>
                       </li>
                     );
                   })}
