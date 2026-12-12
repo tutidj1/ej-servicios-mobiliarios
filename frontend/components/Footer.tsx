@@ -9,7 +9,6 @@ const Footer: React.FC = () => {
       <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
         {/* Contact Info */}
         <div className="space-y-4">
-          <img src="/logo/isotipo-crema.png" alt="" width={75} height={80} loading="lazy" className="h-20 w-auto" />
           <h3 className="font-playfair text-xl font-bold">EJ Servicios Mobiliarios</h3>
           <p className="font-manrope text-sm">
             Santa Fe Capital, Argentina<br />
