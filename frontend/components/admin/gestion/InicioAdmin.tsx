@@ -200,14 +200,14 @@ export default function InicioAdmin({
         acento="👋"
         descripcion={resumenHoy}
         accion={
-          <div className="flex flex-wrap gap-2">
-            <button type="button" className={`${BTN_PRIMARIO} min-h-[52px]`} onClick={onNuevoEvento}>
+          <div className="flex gap-2 sm:flex-wrap">
+            <button type="button" className={`${BTN_PRIMARIO} min-h-[52px] flex-1 sm:flex-none`} onClick={onNuevoEvento}>
               <Plus size={18} /> Nuevo evento
             </button>
-            <button type="button" className={`${BTN_SECUNDARIO} min-h-[52px]`} onClick={onHablar}>
+            <button type="button" className={`${BTN_SECUNDARIO} min-h-[52px] max-md:!hidden`} onClick={onHablar}>
               <Mic size={18} /> Hablar
             </button>
-            <button type="button" className={`${BTN_SECUNDARIO} min-h-[52px]`} onClick={() => onIrA('calendario')}>
+            <button type="button" className={`${BTN_SECUNDARIO} min-h-[52px] max-md:!hidden`} onClick={() => onIrA('calendario')}>
               <CalendarDays size={18} /> Calendario
             </button>
           </div>
@@ -272,17 +272,17 @@ export default function InicioAdmin({
                 {cobros.map((c) => (
                   <li key={c.eventoId} className="rounded-2xl bg-stone-50 p-3 font-manrope">
                     <div className="flex flex-wrap items-center gap-2">
-                      <button type="button" onClick={() => onAbrirEvento(c.eventoId)} className="min-h-[44px] min-w-0 flex-1 text-left">
+                      <button type="button" onClick={() => onAbrirEvento(c.eventoId)} className="min-h-[44px] min-w-0 basis-full text-left sm:flex-1 sm:basis-0">
                         <span className="block text-sm font-bold text-stone-900">{c.cliente} · {plata(c.falta)}</span>
                         <span className={`block text-xs ${c.terminado ? 'font-semibold text-amber-700' : 'text-stone-500'}`}>
                           {c.terminado ? 'Ya terminó' : 'Evento'} · {fechaCorta(c.fecha_evento)}
                         </span>
                       </button>
-                      <button type="button" className={BTN_SECUNDARIO} onClick={() => onAbrirEvento(c.eventoId)}>
+                      <button type="button" className={`${BTN_SECUNDARIO} flex-1 sm:flex-none`} onClick={() => onAbrirEvento(c.eventoId)}>
                         Ver evento
                       </button>
                       {cobrando !== c.eventoId && (
-                        <button type="button" className={BTN_PRIMARIO} onClick={() => { setCobrando(c.eventoId); setAvisoCobro(null); }}>
+                        <button type="button" className={`${BTN_PRIMARIO} flex-1 sm:flex-none`} onClick={() => { setCobrando(c.eventoId); setAvisoCobro(null); }}>
                           <CircleCheck size={16} /> Ya cobré
                         </button>
                       )}

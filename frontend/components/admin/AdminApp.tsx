@@ -380,7 +380,7 @@ export default function AdminApp() {
 
       <div className="min-w-0">
         {/* Barra superior (solo celular) */}
-        <header className="sticky top-0 z-20 px-3 pt-2 md:hidden">
+        <header className="sticky top-0 z-20 bg-stone-50 px-3 py-2 md:hidden">
           <div className="flex items-center gap-3 rounded-full border border-stone-200/70 bg-white py-1.5 pl-1.5 pr-4 shadow-md">
             <img src="/logo/isotipo.png" alt="EJ" className="ml-2 h-9 w-auto" />
             <span className="flex items-center gap-2 font-manrope text-sm font-semibold text-stone-900">

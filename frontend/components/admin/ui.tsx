@@ -66,7 +66,7 @@ export function Indicador({
         <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${destacado ? 'bg-stone-900 text-acento-amarillo' : 'bg-stone-100 text-stone-700'}`}>{icono}</span>
         {titulo}
       </span>
-      <span className={`mt-3 block break-words text-lg font-bold tracking-tight tabular-nums sm:text-3xl ${tono ?? 'text-stone-900'}`}>{valor}</span>
+      <span className={`mt-3 block break-words text-lg font-bold tracking-tight tabular-nums lg:text-2xl xl:text-3xl ${tono ?? 'text-stone-900'}`}>{valor}</span>
       {children}
     </Caja>
   );

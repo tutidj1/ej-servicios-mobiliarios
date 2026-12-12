@@ -349,7 +349,7 @@ export default function EventosAdmin({
         ))}
       </div>
 
-      <div className="mb-4 grid gap-2 sm:grid-cols-4">
+      <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
         <select className={CAMPO} value={mes} onChange={(e) => setMes(e.target.value)} aria-label="Mes">
           <option value={PROXIMOS}>Próximos y en curso</option>
           {meses.map((m) => <option key={m.valor} value={m.valor}>{m.texto}</option>)}

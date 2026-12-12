@@ -169,18 +169,18 @@ export function MiniCalendario({ vista, ancla, onCambio, valor, onElegir, marcas
         </div>
       )}
       <div className="mb-2 flex items-center justify-between">
-        <button type="button" className="flex h-10 w-10 items-center justify-center rounded-lg hover:bg-stone-100" onClick={() => onCambio({ vista, ancla: mover(vista, ancla, -1) })} aria-label="Anterior">
+        <button type="button" className="flex h-11 w-11 items-center justify-center rounded-lg hover:bg-stone-100" onClick={() => onCambio({ vista, ancla: mover(vista, ancla, -1) })} aria-label="Anterior">
           <ChevronLeft size={20} />
         </button>
         <button
           type="button"
-          className="rounded-lg px-3 py-1 font-playfair text-lg font-bold text-stone-900 hover:bg-stone-100"
+          className="min-h-[44px] rounded-lg px-3 py-1 font-playfair text-lg font-bold text-stone-900 hover:bg-stone-100"
           onClick={() => vistas.includes('anio') && vista === 'mes' && onCambio({ vista: 'anio', ancla })}
           aria-label={vista === 'mes' ? 'Ver el año' : undefined}
         >
           {titulo(vista, ancla)}
         </button>
-        <button type="button" className="flex h-10 w-10 items-center justify-center rounded-lg hover:bg-stone-100" onClick={() => onCambio({ vista, ancla: mover(vista, ancla, 1) })} aria-label="Siguiente">
+        <button type="button" className="flex h-11 w-11 items-center justify-center rounded-lg hover:bg-stone-100" onClick={() => onCambio({ vista, ancla: mover(vista, ancla, 1) })} aria-label="Siguiente">
           <ChevronRight size={20} />
         </button>
       </div>
