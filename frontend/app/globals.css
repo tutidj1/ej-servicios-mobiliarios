@@ -82,12 +82,28 @@ html.lenis, html.lenis body { height: auto; }
 html.lenis, html.lenis body { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
 
-/* Panel de gestión: títulos en letra de palo, con la segunda palabra en cursiva */
+/* Panel de gestión: paleta de marca (colores del logo: crema y carbón), texto en Inter, títulos en Playfair */
+.panel-ej {
+  --stone-50: 253 249 243;   /* #FDF9F3 */
+  --stone-100: 250 242 230;  /* #FAF2E6 */
+  --stone-200: 245 230 208;  /* #F5E6D0 crema del logo */
+  --stone-300: 236 216 185;  /* #ECD8B9 */
+  --stone-400: 183 159 124;  /* #B79F7C */
+  --stone-500: 140 122 97;   /* #8C7A61: el texto chico usa el tono 600 para que se lea */
+  --stone-600: 140 122 97;   /* #8C7A61 */
+  --stone-700: 94 84 70;     /* #5E5446 */
+  --stone-800: 64 58 51;     /* #403A33 */
+  --stone-900: 46 44 41;     /* #2E2C29 carbón del logo */
+  --stone-950: 31 29 27;     /* #1F1D1B */
+  --acento: 236 216 185;
+  --font-manrope: var(--font-inter);
+  font-family: var(--font-inter), sans-serif;
+  color: #2E2C29;
+}
 .panel-ej h1,
 .panel-ej h2 {
-  font-family: var(--font-manrope), sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-family: var(--font-playfair), serif;
+  font-weight: 600;
 }
 .panel-ej .titulo-acento {
   font-family: var(--font-acento), var(--font-playfair), serif;

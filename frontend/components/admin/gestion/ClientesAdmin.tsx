@@ -176,7 +176,7 @@ export default function ClientesAdmin() {
       <div className={clientes.length ? `${TARJETA} divide-y divide-stone-100 !py-1` : ''}>
         {clientes.map((c) => (
           <article key={c.id} className="flex items-center gap-3 py-3">
-            <span className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full bg-amber-100 font-manrope text-sm font-bold text-stone-900 sm:flex" aria-hidden>
+            <span className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full bg-stone-200 font-manrope text-sm font-bold text-stone-900 sm:flex" aria-hidden>
               {c.nombre_apellido.trim().split(/\s+/).slice(0, 2).map((p) => p[0]).join('').toUpperCase()}
             </span>
             <button type="button" className="min-w-0 flex-1 text-left" onClick={() => setEdicion({ ...c })}>

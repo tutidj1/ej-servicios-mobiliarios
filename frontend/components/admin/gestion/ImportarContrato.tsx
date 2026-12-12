@@ -219,7 +219,7 @@ export default function ImportarContrato({ onCancelar, onCreado }: { onCancelar:
             </div>
           </div>
 
-          <div className="rounded-xl bg-emerald-600 p-4 text-white">
+          <div className="rounded-xl bg-stone-900 p-4 text-stone-50">
             <p className="text-[11px] font-semibold uppercase tracking-wide text-white/80">Ganancia que suma este evento al mes</p>
             <p className="text-2xl font-bold tabular-nums">{enPesos(ganancia)}</p>
           </div>

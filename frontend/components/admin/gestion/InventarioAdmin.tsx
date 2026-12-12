@@ -166,7 +166,7 @@ export default function InventarioAdmin() {
                 <input id="inv-stock" className={`${CAMPO} text-center`} inputMode="numeric" placeholder="Sin límite" value={edicion.stock_total} onChange={(e) => setEdicion({ ...edicion, stock_total: e.target.value.replace(/\D/g, '') })} />
                 <button type="button" aria-label="Una más" className={`${BTN_SECUNDARIO} !px-4 text-xl`} onClick={() => setEdicion({ ...edicion, stock_total: String((Number(edicion.stock_total) || 0) + 1) })}>+</button>
               </div>
-              <button type="button" className="mt-2 min-h-[44px] font-manrope text-sm font-semibold text-emerald-800 underline" onClick={() => setEdicion({ ...edicion, stock_total: '' })}>Sin límite (no controlar)</button>
+              <button type="button" className="mt-2 min-h-[44px] font-manrope text-sm font-semibold text-stone-900 underline" onClick={() => setEdicion({ ...edicion, stock_total: '' })}>Sin límite (no controlar)</button>
               <p className={AYUDA}>Dejalo vacío si no querés controlarlo. Con un número, el sistema te dice cuántas hay que subalquilar.</p>
             </div>
             <div>

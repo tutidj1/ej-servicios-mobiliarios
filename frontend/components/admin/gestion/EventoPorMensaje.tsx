@@ -231,7 +231,7 @@ export default function EventoPorMensaje({
   };
 
   const Resumen = ({ titulo, valor, destaque = false }: { titulo: string; valor: string; destaque?: boolean }) => (
-    <div className={`rounded-xl p-3 ${destaque ? 'bg-emerald-600 text-white' : 'bg-white'}`}>
+    <div className={`rounded-xl p-3 ${destaque ? 'bg-stone-900 text-stone-50' : 'bg-white'}`}>
       <p className={`text-[11px] font-semibold uppercase tracking-wide ${destaque ? 'text-white/80' : 'text-stone-500'}`}>{titulo}</p>
       <p className="text-lg font-bold tabular-nums">{valor}</p>
     </div>

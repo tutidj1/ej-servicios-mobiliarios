@@ -1,12 +1,12 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { AlertTriangle, CalendarDays, ChevronRight, ClipboardList, HandCoins, Mic, PartyPopper, Plus, Tag, Truck, Undo2, Wallet } from 'lucide-react';
+import React, { useCallback, useEffect, useState } from 'react';
+import { AlertTriangle, CalendarDays, ChevronRight, CircleCheck, ClipboardList, HandCoins, Mic, PartyPopper, Plus, Tag, Truck, Undo2, Wallet } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { BTN_PRIMARIO, BTN_SECUNDARIO, TARJETA } from '../estilos';
-import { Encabezado, Indicador } from '../ui';
-import { aCentavos, hoyArgentina, pesos, sumarDias, type EstadoEvento } from '@/lib/gestion/calculos';
-import { avisos, cuando, movimientos, resumenMes, type Aviso, type EventoPanel, type Movimiento } from '@/lib/gestion/panelInicio';
+import { Encabezado, Indicador, Mensaje } from '../ui';
+import { aCentavos, fechaCorta, hoyArgentina, pesos, sumarDias, type EstadoEvento } from '@/lib/gestion/calculos';
+import { avisos, cobrosPendientes, cuando, movimientos, resumenMes, type Aviso, type EventoPanel, type Movimiento } from '@/lib/gestion/panelInicio';
 
 interface FilaEvento {
   id: string;
@@ -78,6 +78,9 @@ function Fila({ icono, color, titulo, detalle, onClick, oscuro = false }: { icon
   );
 }
 
+const COLUMNAS_PANEL =
+  'id, lugar, estado, fecha_evento, fecha_entrega, fecha_devolucion, flete_cobrado, clientes(nombre_apellido), evento_lineas(cantidad_total, precio_unitario), pagos(monto)';
+
 function saludo(): string {
   const h = Number(new Intl.DateTimeFormat('es-AR', { hour: 'numeric', hourCycle: 'h23', timeZone: 'America/Argentina/Buenos_Aires' }).format(new Date()));
   if (h < 13) return 'Buen día';
@@ -100,34 +103,65 @@ export default function InicioAdmin({
   const [error, setError] = useState(false);
   const [nuevas, setNuevas] = useState<number | null>(null);
   const hoy = hoyArgentina();
+  // Evento que se está por marcar como cobrado (para preguntar cómo pagó)
+  const [cobrando, setCobrando] = useState<string | null>(null);
+  const [guardando, setGuardando] = useState(false);
+  const [avisoCobro, setAvisoCobro] = useState<{ tipo: 'ok' | 'error'; texto: string } | null>(null);
 
-  useEffect(() => {
+  const cargarEventos = useCallback(async () => {
     // Alcanza con los eventos que terminaron en los últimos 4 meses (cobros viejos) y los que vienen.
     const desde = sumarDias(hoyArgentina(), -120);
-    supabase
+    const { data, error: err } = await supabase
       .from('eventos')
-      .select('id, lugar, estado, fecha_evento, fecha_entrega, fecha_devolucion, flete_cobrado, clientes(nombre_apellido), evento_lineas(cantidad_total, precio_unitario), pagos(monto)')
+      .select(COLUMNAS_PANEL)
       .neq('estado', 'cancelado')
-      .gte('fecha_devolucion', desde)
-      .then(({ data, error: err }) => {
-        if (err) {
-          setError(true);
-          setEventos([]);
-          return;
-        }
-        setEventos(((data as unknown as FilaEvento[]) ?? []).map(aPanel));
-      });
+      .gte('fecha_devolucion', desde);
+    if (err) {
+      setError(true);
+      setEventos([]);
+      return;
+    }
+    setError(false);
+    setEventos(((data as unknown as FilaEvento[]) ?? []).map(aPanel));
+  }, []);
+
+  useEffect(() => {
+    cargarEventos();
     supabase
       .from('cotizaciones')
       .select('id', { count: 'exact', head: true })
       .eq('estado', 'pendiente')
       .then(({ count }) => setNuevas(count ?? 0));
-  }, []);
+  }, [cargarEventos]);
+
+  /** Anota como pagado todo lo que falta. Se vuelve a leer el evento para no cobrar dos veces. */
+  const marcarCobrado = async (eventoId: string, medio: 'efectivo' | 'transferencia') => {
+    setGuardando(true);
+    setAvisoCobro(null);
+    const { data, error: errLectura } = await supabase.from('eventos').select(COLUMNAS_PANEL).eq('id', eventoId).single();
+    let fallo = !!errLectura || !data;
+    if (!fallo) {
+      const e = aPanel(data as unknown as FilaEvento);
+      const falta = Math.round((e.total - e.cobrado) * 100) / 100;
+      if (falta > 0) {
+        const { error: errPago } = await supabase.from('pagos').insert({ evento_id: eventoId, tipo: 'saldo', monto: falta, medio, fecha: hoyArgentina() });
+        fallo = !!errPago;
+        if (!fallo) setAvisoCobro({ tipo: 'ok', texto: `Listo: anoté ${plata(falta)} de ${e.cliente} (${medio}). Si fue un error, borrá el pago en el evento, pestaña Dinero.` });
+      } else setAvisoCobro({ tipo: 'ok', texto: 'Ese evento ya estaba cobrado.' });
+    }
+    if (fallo) setAvisoCobro({ tipo: 'error', texto: 'No se pudo anotar el cobro. Probá de nuevo.' });
+    await cargarEventos();
+    setCobrando(null);
+    setGuardando(false);
+  };
 
   const movs = eventos ? movimientos(eventos, hoy, 7) : null;
   const deHoy = movs?.filter((m) => m.dia === hoy) ?? [];
   const proximos = movs?.filter((m) => m.dia !== hoy) ?? [];
   const pendientes = eventos ? avisos(eventos, hoy) : [];
+  // Los cobros tienen su propio bloque, con el botón para marcarlos
+  const paraResolver = pendientes.filter((a) => a.tipo !== 'por_cobrar');
+  const cobros = eventos ? cobrosPendientes(eventos, hoy) : [];
   const mes = eventos && !error ? resumenMes(eventos, hoy) : null;
   const nombreMes = new Intl.DateTimeFormat('es-AR', { month: 'long', timeZone: 'UTC' }).format(new Date(`${hoy}T12:00:00Z`));
 
@@ -184,13 +218,13 @@ export default function InicioAdmin({
         <button
           type="button"
           onClick={() => onIrA('cotizaciones')}
-          className="flex w-full min-h-[64px] items-center gap-3 rounded-3xl bg-amber-50 p-4 text-left font-manrope ring-1 ring-amber-300"
+          className="flex w-full min-h-[64px] items-center gap-3 rounded-3xl bg-stone-200 p-4 text-left font-manrope ring-1 ring-stone-300"
         >
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-acento-amarillo text-stone-900"><ClipboardList size={20} /></span>
-          <span className="flex-1 text-sm font-semibold text-amber-900">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-stone-900 text-stone-50"><ClipboardList size={20} /></span>
+          <span className="flex-1 text-sm font-semibold text-stone-900">
             {nuevas} {nuevas === 1 ? 'consulta' : 'consultas'} de la web sin contestar
           </span>
-          <ChevronRight size={18} className="text-amber-700" />
+          <ChevronRight size={18} className="text-stone-700" />
         </button>
       )}
 
@@ -228,13 +262,52 @@ export default function InicioAdmin({
             <ul className="space-y-2">{deHoy.map((m) => filaMov(m))}</ul>
           </section>
 
-          {pendientes.length > 0 && (
+          {(cobros.length > 0 || avisoCobro) && (
+            <section className={TARJETA}>
+              <h2 className="mb-3 flex items-center gap-2 text-xl text-stone-900">
+                <HandCoins size={20} className="text-stone-500" /> Por cobrar
+              </h2>
+              <div className="mb-2"><Mensaje aviso={avisoCobro} /></div>
+              <ul className="space-y-2">
+                {cobros.map((c) => (
+                  <li key={c.eventoId} className="rounded-2xl bg-stone-50 p-3 font-manrope">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button type="button" onClick={() => onAbrirEvento(c.eventoId)} className="min-h-[44px] min-w-0 flex-1 text-left">
+                        <span className="block text-sm font-bold text-stone-900">{c.cliente} · {plata(c.falta)}</span>
+                        <span className={`block text-xs ${c.terminado ? 'font-semibold text-amber-700' : 'text-stone-500'}`}>
+                          {c.terminado ? 'Ya terminó' : 'Evento'} · {fechaCorta(c.fecha_evento)}
+                        </span>
+                      </button>
+                      <button type="button" className={BTN_SECUNDARIO} onClick={() => onAbrirEvento(c.eventoId)}>
+                        Ver evento
+                      </button>
+                      {cobrando !== c.eventoId && (
+                        <button type="button" className={BTN_PRIMARIO} onClick={() => { setCobrando(c.eventoId); setAvisoCobro(null); }}>
+                          <CircleCheck size={16} /> Ya cobré
+                        </button>
+                      )}
+                    </div>
+                    {cobrando === c.eventoId && (
+                      <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-stone-200 pt-2">
+                        <span className="w-full text-sm text-stone-700 sm:w-auto">¿Cómo te pagó {plata(c.falta)}?</span>
+                        <button type="button" disabled={guardando} className={BTN_PRIMARIO} onClick={() => marcarCobrado(c.eventoId, 'efectivo')}>Efectivo</button>
+                        <button type="button" disabled={guardando} className={BTN_PRIMARIO} onClick={() => marcarCobrado(c.eventoId, 'transferencia')}>Transferencia</button>
+                        <button type="button" disabled={guardando} className={BTN_SECUNDARIO} onClick={() => setCobrando(null)}>Cancelar</button>
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {paraResolver.length > 0 && (
             <section className={TARJETA}>
               <h2 className="mb-3 flex items-center gap-2 text-xl text-stone-900">
                 <AlertTriangle size={20} className="text-amber-600" /> Para resolver
               </h2>
               <ul className="space-y-2">
-                {pendientes.slice(0, 8).map((a) => {
+                {paraResolver.slice(0, 8).map((a) => {
                   const t = TEXTO_AVISO[a.tipo];
                   return (
                     <li key={`${a.eventoId}-${a.tipo}`}>
@@ -243,7 +316,7 @@ export default function InicioAdmin({
                   );
                 })}
               </ul>
-              {pendientes.length > 8 && <p className="mt-2 font-manrope text-xs text-stone-500">Y {pendientes.length - 8} más: están en Eventos.</p>}
+              {paraResolver.length > 8 && <p className="mt-2 font-manrope text-xs text-stone-500">Y {paraResolver.length - 8} más: están en Eventos.</p>}
             </section>
           )}
         </div>

@@ -14,7 +14,21 @@ const config: Config = {
         'blanco-puro': '#FFFFFF',        // Cards, secciones de contraste
         'gris-suave': '#595959',         // Textos secundarios
         'gris-borde': '#E5E5E5',         // Bordes finos
-        'acento-amarillo': '#FCD34D',    // Banner de promo 25% OFF
+        'acento-amarillo': 'rgb(var(--acento, 252 211 77) / <alpha-value>)',    // Banner de promo 25% OFF
+        // Grises "stone": el panel los cambia por la paleta de marca (ver .panel-ej en globals.css)
+        stone: {
+          50: 'rgb(var(--stone-50, 250 250 249) / <alpha-value>)',
+          100: 'rgb(var(--stone-100, 245 245 244) / <alpha-value>)',
+          200: 'rgb(var(--stone-200, 231 229 228) / <alpha-value>)',
+          300: 'rgb(var(--stone-300, 214 211 209) / <alpha-value>)',
+          400: 'rgb(var(--stone-400, 168 162 158) / <alpha-value>)',
+          500: 'rgb(var(--stone-500, 120 113 108) / <alpha-value>)',
+          600: 'rgb(var(--stone-600, 87 83 78) / <alpha-value>)',
+          700: 'rgb(var(--stone-700, 68 64 60) / <alpha-value>)',
+          800: 'rgb(var(--stone-800, 41 37 36) / <alpha-value>)',
+          900: 'rgb(var(--stone-900, 28 25 23) / <alpha-value>)',
+          950: 'rgb(var(--stone-950, 12 10 9) / <alpha-value>)',
+        },
         // EJ Casa: paleta propia, oscura y con acento verde azulado. A propósito NO se parece al admin de EJ.
         casa: {
           fondo: '#0E1B1A',
