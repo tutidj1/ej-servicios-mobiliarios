@@ -696,9 +696,9 @@ export default function EventoEditor({ id, esAdmin, onVolver }: { id: string; es
           </div>
           <span className={`shrink-0 rounded-full px-3 py-1 text-sm font-bold capitalize ${COLOR_ESTADO_EVENTO[evento.estado]}`}>{evento.estado}</span>
         </div>
-        <div className="grid grid-cols-3 gap-2 text-center font-manrope">
+        <div className="grid gap-2 font-manrope sm:grid-cols-3 sm:text-center">
           {[['Total', resultado.ingresos], ['Cobrado', resultado.pagado], ['Falta cobrar', Math.max(0, resultado.saldo)]].map(([t, v]) => (
-            <div key={t as string} className="rounded-xl bg-stone-50 p-2">
+            <div key={t as string} className="flex items-center justify-between gap-3 rounded-xl bg-stone-50 px-3 py-2 sm:block sm:p-2">
               <p className="text-[11px] font-semibold uppercase tracking-wide text-stone-500">{t}</p>
               <p className="text-base font-bold tabular-nums text-stone-900">{pesos(v as number)}</p>
             </div>
@@ -721,8 +721,8 @@ export default function EventoEditor({ id, esAdmin, onVolver }: { id: string; es
             {[
               { nombre: 'Presupuesto y contrato', descargar: () => abrirContrato('descargar'), enviar: () => abrirContrato('enviar') },
             ].map((doc) => (
-              <div key={doc.nombre} className="grid grid-cols-[1fr_auto_auto] items-center gap-2">
-                <span className="font-manrope text-sm font-semibold text-stone-800">{doc.nombre}</span>
+              <div key={doc.nombre} className="grid grid-cols-2 items-center gap-2 sm:grid-cols-[1fr_auto_auto]">
+                <span className="col-span-2 font-manrope text-sm font-semibold text-stone-800 sm:col-span-1">{doc.nombre}</span>
                 <button type="button" disabled={generando} onClick={doc.descargar} className={`${BTN_SECUNDARIO} min-h-[48px]`} aria-label={`Descargar ${doc.nombre} en PDF`}>
                   <FileDown size={18} /> {generando ? '…' : 'PDF'}
                 </button>
@@ -779,7 +779,7 @@ export default function EventoEditor({ id, esAdmin, onVolver }: { id: string; es
               <p className="text-sm text-stone-600">
                 {cliente.telefono || 'sin teléfono'}{cliente.dni ? ` · DNI ${cliente.dni}` : ' · sin DNI'} · <span className="capitalize">{cliente.canal_origen}</span>
               </p>
-              <button type="button" className="mt-1 text-sm font-semibold text-stone-900 underline" onClick={() => setEditandoCliente({ ...cliente })}>Editar datos del cliente</button>
+              <button type="button" className="min-h-[44px] text-sm font-semibold text-stone-900 underline" onClick={() => setEditandoCliente({ ...cliente })}>Editar datos del cliente</button>
             </div>
             {cliente.telefono && (
               <a href={linkWhatsappCliente(cliente.telefono)} target="_blank" rel="noopener noreferrer" className={BTN_PRIMARIO} aria-label="Abrir WhatsApp">
@@ -1055,7 +1055,7 @@ export default function EventoEditor({ id, esAdmin, onVolver }: { id: string; es
       </section>
 
       </div>
-      <div hidden={pestana !== 'datos'} className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2">
         {(evento.estado === 'devuelto' || evento.estado === 'cancelado') && !cerrado && (
           <button type="button" className={BTN_OSCURO} onClick={() => cerrarEvento(true)}><Lock size={16} /> Cerrar evento</button>
         )}
@@ -1069,7 +1069,7 @@ export default function EventoEditor({ id, esAdmin, onVolver }: { id: string; es
 
       {/* Barra fija para guardar, siempre a mano en el celular */}
       {!bloqueado && (
-        <div className="fixed inset-x-3 bottom-[88px] z-20 rounded-3xl border border-stone-200 bg-white/95 px-4 py-3 shadow-[0_8px_30px_rgba(26,26,26,0.10)] backdrop-blur md:inset-x-0 md:bottom-0 md:rounded-none md:border-x-0 md:border-b-0">
+        <div className={`fixed inset-x-3 bottom-[88px] z-20 rounded-3xl border border-stone-200 bg-white/95 px-4 py-3 shadow-[0_8px_30px_rgba(26,26,26,0.10)] backdrop-blur md:inset-x-0 md:bottom-0 md:rounded-none md:border-x-0 md:border-b-0 ${cambios || aviso || guardando ? '' : 'max-md:hidden'}`}>
           <div className="mx-auto flex max-w-5xl items-center gap-3">
             <span className="flex-1 font-manrope text-sm text-stone-600">{cambios ? 'Hay cambios sin guardar' : 'Todo guardado'}</span>
             <button type="button" disabled={guardando || !cambios} onClick={guardar} className={`${BTN_PRIMARIO} min-h-[52px] px-8`}>

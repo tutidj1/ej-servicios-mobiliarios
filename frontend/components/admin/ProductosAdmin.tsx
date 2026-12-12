@@ -341,7 +341,7 @@ export default function ProductosAdmin() {
                           id={`cat-${f.id}`}
                           value={f.categoria}
                           onChange={(e) => cambiarCategoria(f, e.target.value)}
-                          className="min-h-[40px] flex-1 min-w-0 rounded-lg border border-stone-300 bg-white px-2 font-manrope text-sm text-stone-800"
+                          className="min-h-[44px] flex-1 min-w-0 rounded-lg border border-stone-300 bg-white px-2 font-manrope text-base text-stone-800 sm:text-sm"
                         >
                           {categorias.map((c) => (
                             <option key={c} value={c}>{c}</option>
