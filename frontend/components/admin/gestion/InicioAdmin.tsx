@@ -1,8 +1,10 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { AlertTriangle, CalendarDays, ChevronRight, ClipboardList, HandCoins, Mic, PartyPopper, Tag, Truck, Undo2, Wallet } from 'lucide-react';
+import { AlertTriangle, CalendarDays, ChevronRight, ClipboardList, HandCoins, Mic, PartyPopper, Plus, Tag, Truck, Undo2, Wallet } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
+import { BTN_PRIMARIO, BTN_SECUNDARIO, TARJETA } from '../estilos';
+import { Encabezado, Indicador } from '../ui';
 import { aCentavos, hoyArgentina, pesos, sumarDias, type EstadoEvento } from '@/lib/gestion/calculos';
 import { avisos, cuando, movimientos, resumenMes, type Aviso, type EventoPanel, type Movimiento } from '@/lib/gestion/panelInicio';
 
@@ -41,24 +43,6 @@ function aPanel(e: FilaEvento): EventoPanel {
 const plata = (p: number) => pesos(Math.round(p * 100));
 const dias = (n: number) => `${n} ${n === 1 ? 'día' : 'días'}`;
 
-function Boton({ icono, titulo, detalle, onClick, destacado = false }: { icono: React.ReactNode; titulo: string; detalle?: string; onClick: () => void; destacado?: boolean }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`flex min-h-[80px] flex-1 items-center gap-4 rounded-2xl p-4 text-left font-manrope shadow-sm transition active:scale-[0.99] ${
-        destacado ? 'bg-emerald-600 text-white hover:bg-emerald-700' : 'bg-white text-stone-900 ring-1 ring-stone-200 hover:bg-stone-50'
-      }`}
-    >
-      <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${destacado ? 'bg-white/20' : 'bg-stone-100'}`}>{icono}</span>
-      <span>
-        <span className="block text-lg font-bold">{titulo}</span>
-        {detalle && <span className={`block text-sm ${destacado ? 'text-white/80' : 'text-stone-500'}`}>{detalle}</span>}
-      </span>
-    </button>
-  );
-}
-
 const TEXTO_AVISO: Record<Aviso['tipo'], { icono: React.ReactNode; color: string; titulo: (a: Aviso) => string; detalle: (a: Aviso) => string }> = {
   devolucion_atrasada: {
     icono: <Undo2 size={20} />,
@@ -81,28 +65,16 @@ const TEXTO_AVISO: Record<Aviso['tipo'], { icono: React.ReactNode; color: string
   },
 };
 
-function Fila({ icono, color, titulo, detalle, onClick }: { icono: React.ReactNode; color: string; titulo: string; detalle: string; onClick: () => void }) {
+function Fila({ icono, color, titulo, detalle, onClick, oscuro = false }: { icono: React.ReactNode; color: string; titulo: string; detalle: string; onClick: () => void; oscuro?: boolean }) {
   return (
-    <button type="button" onClick={onClick} className="flex min-h-[64px] w-full items-center gap-3 rounded-2xl bg-white p-3 text-left font-manrope ring-1 ring-stone-200 hover:bg-stone-50">
+    <button type="button" onClick={onClick} className={`flex min-h-[64px] w-full items-center gap-3 rounded-2xl p-3 text-left font-manrope ${oscuro ? 'bg-white/5 hover:bg-white/10' : 'bg-stone-50 hover:bg-stone-100'}`}>
       <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${color}`}>{icono}</span>
       <span className="min-w-0 flex-1">
-        <span className="block text-sm font-bold text-stone-900">{titulo}</span>
-        <span className="block text-xs text-stone-500">{detalle}</span>
+        <span className={`block text-sm font-bold ${oscuro ? 'text-white' : 'text-stone-900'}`}>{titulo}</span>
+        <span className={`block text-xs ${oscuro ? 'text-stone-400' : 'text-stone-500'}`}>{detalle}</span>
       </span>
       <ChevronRight size={18} className="shrink-0 text-stone-400" />
     </button>
-  );
-}
-
-function Dato({ icono, titulo, valor, tono }: { icono: React.ReactNode; titulo: string; valor: string; tono?: string }) {
-  return (
-    <div className="rounded-2xl bg-white p-4 font-manrope ring-1 ring-stone-200">
-      <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-stone-500">
-        {icono}
-        {titulo}
-      </span>
-      <span className={`mt-1 block text-xl font-bold ${tono ?? 'text-stone-900'}`}>{valor}</span>
-    </div>
   );
 }
 
@@ -159,9 +131,10 @@ export default function InicioAdmin({
   const mes = eventos && !error ? resumenMes(eventos, hoy) : null;
   const nombreMes = new Intl.DateTimeFormat('es-AR', { month: 'long', timeZone: 'UTC' }).format(new Date(`${hoy}T12:00:00Z`));
 
-  const filaMov = (m: Movimiento) => (
+  const filaMov = (m: Movimiento, oscuro = false) => (
     <li key={`${m.eventoId}-${m.tipo}`}>
       <Fila
+        oscuro={oscuro}
         icono={m.tipo === 'entrega' ? <Truck size={20} /> : <Undo2 size={20} />}
         color={m.tipo === 'entrega' ? 'bg-emerald-100 text-emerald-800' : 'bg-sky-100 text-sky-800'}
         titulo={`${m.tipo === 'entrega' ? 'Entregar' : 'Retirar'} · ${m.cliente}`}
@@ -182,26 +155,38 @@ export default function InicioAdmin({
     }
   }
 
-  return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="font-playfair text-3xl font-bold text-stone-900">{saludo()} 👋</h1>
-        <p className="mt-1 font-manrope text-sm text-stone-600">{resumenHoy}</p>
-      </div>
+  const fechaHoy = new Intl.DateTimeFormat('es-AR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${hoy}T12:00:00Z`));
+  const porcentaje = mes && mes.total > 0 ? Math.min(100, Math.round((mes.cobrado / mes.total) * 100)) : null;
 
-      <div className="grid gap-3 md:grid-cols-3">
-        <Boton destacado icono={<PartyPopper size={26} />} titulo="Nuevo evento" detalle="Cargar un alquiler" onClick={onNuevoEvento} />
-        <Boton icono={<Mic size={26} className="text-emerald-700" />} titulo="Hablar" detalle="Decir un pago, un costo o consultar" onClick={onHablar} />
-        <Boton icono={<CalendarDays size={26} className="text-stone-700" />} titulo="Calendario" detalle="Ver qué hay cada día" onClick={() => onIrA('calendario')} />
-      </div>
+  return (
+    <div className="space-y-5">
+      <Encabezado
+        sobretitulo={fechaHoy}
+        titulo={saludo()}
+        acento="👋"
+        descripcion={resumenHoy}
+        accion={
+          <div className="flex flex-wrap gap-2">
+            <button type="button" className={`${BTN_PRIMARIO} min-h-[52px]`} onClick={onNuevoEvento}>
+              <Plus size={18} /> Nuevo evento
+            </button>
+            <button type="button" className={`${BTN_SECUNDARIO} min-h-[52px]`} onClick={onHablar}>
+              <Mic size={18} /> Hablar
+            </button>
+            <button type="button" className={`${BTN_SECUNDARIO} min-h-[52px]`} onClick={() => onIrA('calendario')}>
+              <CalendarDays size={18} /> Calendario
+            </button>
+          </div>
+        }
+      />
 
       {nuevas !== null && nuevas > 0 && (
         <button
           type="button"
           onClick={() => onIrA('cotizaciones')}
-          className="flex w-full min-h-[64px] items-center gap-3 rounded-2xl bg-amber-50 p-4 text-left font-manrope ring-1 ring-amber-300"
+          className="flex w-full min-h-[64px] items-center gap-3 rounded-3xl bg-amber-50 p-4 text-left font-manrope ring-1 ring-amber-300"
         >
-          <ClipboardList size={22} className="text-amber-700" />
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-acento-amarillo text-stone-900"><ClipboardList size={20} /></span>
           <span className="flex-1 text-sm font-semibold text-amber-900">
             {nuevas} {nuevas === 1 ? 'consulta' : 'consultas'} de la web sin contestar
           </span>
@@ -210,62 +195,65 @@ export default function InicioAdmin({
       )}
 
       {error && (
-        <p className="rounded-2xl bg-red-50 p-4 font-manrope text-sm text-red-800 ring-1 ring-red-200">No se pudieron cargar los eventos. Revisá la conexión y volvé a entrar.</p>
+        <p className="rounded-3xl bg-red-50 p-4 font-manrope text-sm text-red-800 ring-1 ring-red-200">No se pudieron cargar los eventos. Revisá la conexión y volvé a entrar.</p>
       )}
-
-      <section>
-        <h2 className="mb-2 font-playfair text-xl font-bold text-stone-900">Hoy</h2>
-        {movs === null && <p className="font-manrope text-sm text-stone-600">Cargando…</p>}
-        {movs !== null && deHoy.length === 0 && (
-          <p className="rounded-2xl bg-white p-4 font-manrope text-sm text-stone-600 ring-1 ring-stone-200">Hoy no hay que entregar ni retirar nada.</p>
-        )}
-        <ul className="space-y-2">{deHoy.map(filaMov)}</ul>
-      </section>
-
-      {pendientes.length > 0 && (
-        <section>
-          <h2 className="mb-2 flex items-center gap-2 font-playfair text-xl font-bold text-stone-900">
-            <AlertTriangle size={20} className="text-amber-600" /> Para resolver
-          </h2>
-          <ul className="space-y-2">
-            {pendientes.slice(0, 8).map((a) => {
-              const t = TEXTO_AVISO[a.tipo];
-              return (
-                <li key={`${a.eventoId}-${a.tipo}`}>
-                  <Fila icono={t.icono} color={t.color} titulo={t.titulo(a)} detalle={t.detalle(a)} onClick={() => onAbrirEvento(a.eventoId)} />
-                </li>
-              );
-            })}
-          </ul>
-          {pendientes.length > 8 && <p className="mt-2 font-manrope text-xs text-stone-500">Y {pendientes.length - 8} más: están en Eventos.</p>}
-        </section>
-      )}
-
-      <section>
-        <h2 className="mb-2 font-playfair text-xl font-bold text-stone-900">Próximos 7 días</h2>
-        {movs !== null && proximos.length === 0 && (
-          <p className="rounded-2xl bg-white p-4 font-manrope text-sm text-stone-600 ring-1 ring-stone-200">No hay entregas ni devoluciones en los próximos días.</p>
-        )}
-        <ul className="space-y-2">{proximos.map(filaMov)}</ul>
-      </section>
 
       {mes && (
-        <section>
-          <h2 className="mb-2 font-playfair text-xl font-bold text-stone-900">Cómo viene {nombreMes}</h2>
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-            <Dato icono={<PartyPopper size={16} />} titulo="Eventos" valor={String(mes.eventos)} />
-            <Dato icono={<Wallet size={16} />} titulo="Total" valor={plata(mes.total)} />
-            <Dato icono={<HandCoins size={16} />} titulo="Cobrado" valor={plata(mes.cobrado)} tono="text-emerald-700" />
-            <Dato icono={<ClipboardList size={16} />} titulo="Falta cobrar" valor={plata(mes.porCobrar)} tono={mes.porCobrar > 0 ? 'text-amber-700' : undefined} />
+        <section aria-label={`Cómo viene ${nombreMes}`}>
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            <Indicador destacado icono={<PartyPopper size={16} />} titulo={`Eventos de ${nombreMes}`} valor={String(mes.eventos)} />
+            <Indicador icono={<Wallet size={16} />} titulo="Total" valor={plata(mes.total)} />
+            <Indicador icono={<HandCoins size={16} />} titulo="Cobrado" valor={plata(mes.cobrado)} tono="text-emerald-700">
+              {porcentaje !== null && (
+                <span className="mt-2 flex items-center gap-2">
+                  <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-stone-100" aria-hidden>
+                    <span className="block h-full rounded-full bg-emerald-500" style={{ width: `${porcentaje}%` }} />
+                  </span>
+                  <span className="text-xs font-semibold text-stone-500">{porcentaje}%</span>
+                </span>
+              )}
+            </Indicador>
+            <Indicador icono={<ClipboardList size={16} />} titulo="Falta cobrar" valor={plata(mes.porCobrar)} tono={mes.porCobrar > 0 ? 'text-amber-700' : undefined} />
           </div>
-          {mes.total > 0 && (
-            <div className="mt-3 h-2 overflow-hidden rounded-full bg-stone-200" aria-hidden>
-              <div className="h-full rounded-full bg-emerald-500" style={{ width: `${Math.min(100, Math.round((mes.cobrado / mes.total) * 100))}%` }} />
-            </div>
-          )}
           <p className="mt-2 font-manrope text-xs text-stone-500">Cuenta los eventos de este mes que no son presupuesto. Los presupuestos todavía no suman.</p>
         </section>
       )}
+
+      <div className="grid items-start gap-5 lg:grid-cols-3">
+        <div className="space-y-5 lg:col-span-2">
+          <section className={TARJETA}>
+            <h2 className="mb-3 text-xl text-stone-900">Hoy</h2>
+            {movs === null && <p className="font-manrope text-sm text-stone-600">Cargando…</p>}
+            {movs !== null && deHoy.length === 0 && <p className="font-manrope text-sm text-stone-600">Hoy no hay que entregar ni retirar nada.</p>}
+            <ul className="space-y-2">{deHoy.map((m) => filaMov(m))}</ul>
+          </section>
+
+          {pendientes.length > 0 && (
+            <section className={TARJETA}>
+              <h2 className="mb-3 flex items-center gap-2 text-xl text-stone-900">
+                <AlertTriangle size={20} className="text-amber-600" /> Para resolver
+              </h2>
+              <ul className="space-y-2">
+                {pendientes.slice(0, 8).map((a) => {
+                  const t = TEXTO_AVISO[a.tipo];
+                  return (
+                    <li key={`${a.eventoId}-${a.tipo}`}>
+                      <Fila icono={t.icono} color={t.color} titulo={t.titulo(a)} detalle={t.detalle(a)} onClick={() => onAbrirEvento(a.eventoId)} />
+                    </li>
+                  );
+                })}
+              </ul>
+              {pendientes.length > 8 && <p className="mt-2 font-manrope text-xs text-stone-500">Y {pendientes.length - 8} más: están en Eventos.</p>}
+            </section>
+          )}
+        </div>
+
+        <section className="rounded-3xl bg-stone-900 p-5 text-white">
+          <h2 className="mb-3 text-xl">Próximos <span className="titulo-acento text-acento-amarillo">7 días</span></h2>
+          {movs !== null && proximos.length === 0 && <p className="font-manrope text-sm text-stone-400">No hay entregas ni devoluciones en los próximos días.</p>}
+          <ul className="space-y-2">{proximos.map((m) => filaMov(m, true))}</ul>
+        </section>
+      </div>
     </div>
   );
 }

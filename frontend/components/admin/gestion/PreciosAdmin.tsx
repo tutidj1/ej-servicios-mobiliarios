@@ -144,7 +144,7 @@ export default function PreciosAdmin() {
 
   return (
     <div>
-      <Encabezado titulo="Precios" descripcion="A cuánto alquilás cada cosa, el promedio por unidad y qué precio te consigue más eventos. Cada artículo por separado." />
+      <Encabezado sobretitulo="Alquileres" titulo="Precios" acento="de alquiler" descripcion="A cuánto alquilás cada cosa, el promedio por unidad y qué precio te consigue más eventos. Cada artículo por separado." />
 
       <div className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
         {PERIODOS.map((p) => (

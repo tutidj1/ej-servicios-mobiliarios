@@ -4,15 +4,71 @@ import React from 'react';
 import { CheckCircle2, AlertCircle } from 'lucide-react';
 import type { Aviso } from './estilos';
 
-export function Encabezado({ titulo, descripcion, accion }: { titulo: string; descripcion?: string; accion?: React.ReactNode }) {
+export function Encabezado({
+  titulo,
+  acento,
+  sobretitulo,
+  descripcion,
+  accion,
+}: {
+  titulo: string;
+  /** Segunda parte del título, en cursiva. */
+  acento?: string;
+  /** Línea chica en mayúsculas arriba del título. */
+  sobretitulo?: string;
+  descripcion?: string;
+  accion?: React.ReactNode;
+}) {
   return (
     <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6">
       <div>
-        <h1 className="font-playfair text-3xl font-bold text-stone-900">{titulo}</h1>
+        {sobretitulo && <p className="mb-1 font-manrope text-[11px] font-bold uppercase tracking-[0.18em] text-stone-500">{sobretitulo}</p>}
+        <h1 className="text-3xl sm:text-4xl text-stone-900">
+          {titulo}
+          {acento && <span className="titulo-acento"> {acento}</span>}
+        </h1>
         {descripcion && <p className="font-manrope text-sm text-stone-600 mt-1 max-w-xl leading-relaxed">{descripcion}</p>}
       </div>
       {accion}
     </div>
+  );
+}
+
+/** Tarjeta con un número grande. Si tiene onClick se puede tocar (por ejemplo, para filtrar). */
+export function Indicador({
+  icono,
+  titulo,
+  valor,
+  destacado = false,
+  activo = false,
+  tono,
+  onClick,
+  children,
+}: {
+  icono: React.ReactNode;
+  titulo: string;
+  valor: string;
+  destacado?: boolean;
+  activo?: boolean;
+  tono?: string;
+  onClick?: () => void;
+  children?: React.ReactNode;
+}) {
+  const Caja = onClick ? 'button' : 'div';
+  return (
+    <Caja
+      {...(onClick ? { type: 'button' as const, onClick, 'aria-pressed': activo } : {})}
+      className={`block w-full rounded-3xl p-4 text-left font-manrope shadow-[0_2px_16px_rgba(26,26,26,0.05)] sm:p-5 ${
+        destacado ? 'bg-acento-amarillo' : 'bg-white border border-stone-200/70'
+      } ${activo ? 'ring-2 ring-stone-900' : ''}`}
+    >
+      <span className="flex items-center gap-2 text-xs font-semibold text-stone-700">
+        <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${destacado ? 'bg-stone-900 text-acento-amarillo' : 'bg-stone-100 text-stone-700'}`}>{icono}</span>
+        {titulo}
+      </span>
+      <span className={`mt-3 block break-words text-lg font-bold tracking-tight tabular-nums sm:text-3xl ${tono ?? 'text-stone-900'}`}>{valor}</span>
+      {children}
+    </Caja>
   );
 }
 
