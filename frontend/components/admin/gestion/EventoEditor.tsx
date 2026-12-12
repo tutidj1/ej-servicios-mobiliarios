@@ -1051,7 +1051,7 @@ export default function EventoEditor({ id, esAdmin, onVolver }: { id: string; es
 
       {/* Barra fija para guardar, siempre a mano en el celular */}
       {!bloqueado && (
-        <div className="fixed inset-x-0 bottom-16 z-20 border-t border-stone-200 bg-white/95 px-4 py-3 backdrop-blur md:bottom-0 md:left-72">
+        <div className="fixed inset-x-3 bottom-[88px] z-20 rounded-3xl border border-stone-200 bg-white/95 px-4 py-3 shadow-[0_8px_30px_rgba(26,26,26,0.10)] backdrop-blur md:inset-x-0 md:bottom-0 md:rounded-none md:border-x-0 md:border-b-0">
           <div className="mx-auto flex max-w-5xl items-center gap-3">
             <span className="flex-1 font-manrope text-sm text-stone-600">{cambios ? 'Hay cambios sin guardar' : 'Todo guardado'}</span>
             <button type="button" disabled={guardando || !cambios} onClick={guardar} className={`${BTN_PRIMARIO} min-h-[52px] px-8`}>

@@ -178,7 +178,7 @@ export default function CalendarioAdmin({ onAbrirEvento }: { onAbrirEvento: (id:
 
   return (
     <div>
-      <Encabezado titulo="Calendario" />
+      <Encabezado sobretitulo="Alquileres" titulo="Calendario" acento="de eventos" />
       <div role="tablist" className="mb-4 grid max-w-md grid-cols-3 gap-1 rounded-xl bg-white p-1 shadow-sm ring-1 ring-stone-200">
         {([['calendario', 'Calendario'], ['ganancias', 'Ganancias'], ['stock', '¿Hay stock?']] as const).map(([id, texto]) => (
           <button

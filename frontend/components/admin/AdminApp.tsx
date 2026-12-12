@@ -32,7 +32,7 @@ import InventarioAdmin from './gestion/InventarioAdmin';
 import InicioAdmin from './gestion/InicioAdmin';
 import PreciosAdmin from './gestion/PreciosAdmin';
 import AsistenteVoz from './gestion/AsistenteVoz';
-import { BTN_PRIMARIO, BTN_SECUNDARIO, CAMPO, ETIQUETA } from './estilos';
+import { BTN_OSCURO, BTN_PRIMARIO, BTN_SECUNDARIO, CAMPO, ETIQUETA } from './estilos';
 
 type Seccion =
   | 'inicio'
@@ -80,7 +80,7 @@ async function consultarRol(): Promise<{ rol: Rol; gestionDisponible: boolean } 
 function Marca({ oscuro = false }: { oscuro?: boolean }) {
   return (
     <div className="flex items-center gap-3">
-      <div className="h-11 w-11 shrink-0 rounded-xl bg-acento-amarillo text-stone-900 flex items-center justify-center font-playfair font-bold text-lg">
+      <div className="h-11 w-11 shrink-0 rounded-2xl bg-acento-amarillo text-stone-900 flex items-center justify-center font-playfair font-bold text-lg">
         EJ
       </div>
       <div className="leading-tight">
@@ -189,7 +189,7 @@ export default function AdminApp() {
   // Sin sesión: pantalla de ingreso (el formulario está vacío; las credenciales no están en el código)
   if (!sesion) {
     return pantallaCentrada(
-      <div className="w-full max-w-sm rounded-2xl bg-white p-7 shadow-2xl">
+      <div className="panel-ej w-full max-w-sm rounded-3xl bg-white p-7 shadow-2xl">
         <div className="mb-6">
           <Marca />
         </div>
@@ -249,26 +249,75 @@ export default function AdminApp() {
   const visibles = SECCIONES.filter((s) => (esAdmin || !s.soloAdmin) && (gestionDisponible || s.grupo === 'web'));
   const actual = visibles.find((s) => s.id === seccion) ?? visibles[0];
 
+  const pildora = 'flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 font-manrope text-[13px] font-semibold transition-colors';
+  const redondo = 'flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-stone-200 bg-white text-stone-700 hover:bg-stone-50';
+
   return (
-    <div className="min-h-dvh bg-[#E9E5DC] md:flex">
+    <div className="panel-ej min-h-dvh bg-crema-base">
       {/* Fondo oscuro detrás del menú en celular */}
       {menuAbierto && (
         <div className="fixed inset-0 z-30 bg-black/50 md:hidden" onClick={() => setMenuAbierto(false)} aria-hidden="true" />
       )}
 
-      {/* Menú lateral */}
+      {/* Encabezado flotante (computadora y tablet): marca, acciones y secciones en píldoras */}
+      <header className="hidden px-4 pt-4 sm:px-8 md:block">
+        <div className="mx-auto max-w-6xl rounded-[28px] border border-stone-200/70 bg-white p-3 shadow-[0_8px_30px_rgba(26,26,26,0.06)]">
+          <div className="flex items-center gap-3">
+            <Marca />
+            <span className="ml-2 hidden rounded-full border border-stone-200 px-3 py-1 font-manrope text-xs font-semibold text-stone-600 lg:block">
+              {esAdmin ? 'Administrador' : 'Operadora'}
+            </span>
+            <div className="ml-auto flex items-center gap-2">
+              {gestionDisponible && (
+                <button type="button" onClick={() => setVozAbierta(true)} className={BTN_OSCURO}>
+                  <Mic size={18} className="text-acento-amarillo" /> Hablar
+                </button>
+              )}
+              <a href="/" target="_blank" rel="noopener noreferrer" className={redondo} aria-label="Ver la web" title="Ver la web">
+                <ExternalLink size={18} />
+              </a>
+              <button type="button" onClick={cerrarSesion} className={redondo} aria-label="Cerrar sesión de trabajo" title="Cerrar sesión de trabajo">
+                <LogOut size={18} />
+              </button>
+            </div>
+          </div>
+          <nav className="mt-3 flex flex-wrap items-center gap-1 border-t border-stone-100 pt-3" aria-label="Secciones">
+            {visibles.map((s, i) => {
+              const activa = s.id === actual.id;
+              return (
+                <React.Fragment key={s.id}>
+                  {i > 0 && visibles[i - 1].grupo !== s.grupo && (
+                    <span className="mx-1 h-5 w-px bg-stone-300" title="Página web" aria-hidden />
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => irA(s.id)}
+                    aria-current={activa ? 'page' : undefined}
+                    className={`${pildora} ${activa ? 'bg-stone-900 text-white' : 'text-stone-600 hover:bg-stone-100'}`}
+                  >
+                    <span className="[&>svg]:h-[15px] [&>svg]:w-[15px]">{s.icono}</span>
+                    {s.nombre}
+                  </button>
+                </React.Fragment>
+              );
+            })}
+          </nav>
+        </div>
+      </header>
+
+      {/* Menú que se abre en celular */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-72 flex-col bg-stone-900 text-stone-100 transition-transform duration-200 md:sticky md:top-0 md:z-auto md:h-dvh md:shrink-0 md:self-start md:translate-x-0 ${
-          menuAbierto ? 'translate-x-0' : '-translate-x-full'
+        className={`fixed inset-y-0 left-0 z-40 flex w-72 flex-col rounded-r-[28px] bg-white shadow-2xl transition-transform duration-200 md:hidden ${
+          menuAbierto ? 'translate-x-0' : 'invisible -translate-x-full'
         }`}
         aria-label="Menú del panel"
       >
-        <div className="flex items-start justify-between px-5 pt-6 pb-5 border-b border-white/10">
-          <Marca oscuro />
+        <div className="flex items-start justify-between px-5 pt-6 pb-5 border-b border-stone-100">
+          <Marca />
           <button
             type="button"
             onClick={() => setMenuAbierto(false)}
-            className="md:hidden -mr-2 -mt-1 h-11 w-11 flex items-center justify-center text-stone-300"
+            className="-mr-2 -mt-1 h-11 w-11 flex items-center justify-center text-stone-500"
             aria-label="Cerrar menú"
           >
             <X size={22} />
@@ -280,7 +329,7 @@ export default function AdminApp() {
             <button
               type="button"
               onClick={() => { setVozAbierta(true); setMenuAbierto(false); }}
-              className="flex w-full min-h-[52px] items-center justify-center gap-2 rounded-xl bg-emerald-600 font-manrope text-sm font-bold text-white hover:bg-emerald-700"
+              className={`${BTN_PRIMARIO} w-full min-h-[52px]`}
             >
               <Mic size={20} /> Hablar
             </button>
@@ -302,8 +351,8 @@ export default function AdminApp() {
                 type="button"
                 onClick={() => irA(s.id)}
                 aria-current={activa ? 'page' : undefined}
-                className={`flex w-full items-center gap-3 min-h-[48px] rounded-xl px-4 font-manrope text-sm font-semibold transition-colors ${
-                  activa ? 'bg-acento-amarillo text-stone-900' : 'text-stone-300 hover:bg-white/10'
+                className={`flex w-full items-center gap-3 min-h-[48px] rounded-full px-4 font-manrope text-sm font-semibold transition-colors ${
+                  activa ? 'bg-stone-900 text-white' : 'text-stone-600 hover:bg-stone-100'
                 }`}
               >
                 {s.icono}
@@ -314,34 +363,37 @@ export default function AdminApp() {
           })}
         </nav>
 
-        <div className="px-3 pb-5 pt-3 border-t border-white/10 space-y-1">
+        <div className="px-3 pb-5 pt-3 border-t border-stone-100 space-y-1">
           <a
             href="/"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex w-full items-center gap-3 min-h-[44px] rounded-xl px-4 font-manrope text-sm text-stone-300 hover:bg-white/10"
+            className="flex w-full items-center gap-3 min-h-[44px] rounded-full px-4 font-manrope text-sm text-stone-600 hover:bg-stone-100"
           >
             <ExternalLink size={18} /> Ver la web
           </a>
           <button
             type="button"
             onClick={cerrarSesion}
-            className="flex w-full items-center gap-3 min-h-[44px] rounded-xl px-4 font-manrope text-sm font-semibold text-red-300 hover:bg-red-500/10"
+            className="flex w-full items-center gap-3 min-h-[44px] rounded-full px-4 font-manrope text-sm font-semibold text-red-700 hover:bg-red-50"
           >
             <LogOut size={18} /> Cerrar sesión de trabajo
           </button>
         </div>
       </aside>
 
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0">
         {/* Barra superior (solo celular) */}
-        <header className="sticky top-0 z-20 flex items-center gap-3 bg-stone-900 px-4 py-2 text-white md:hidden">
-          <span className="flex items-center gap-2 font-manrope text-sm font-semibold">
-            {actual.icono} {actual.nombre}
-          </span>
+        <header className="sticky top-0 z-20 px-3 pt-2 md:hidden">
+          <div className="flex items-center gap-3 rounded-full border border-stone-200/70 bg-white py-1.5 pl-1.5 pr-4 shadow-md">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-acento-amarillo font-playfair text-sm font-bold">EJ</span>
+            <span className="flex items-center gap-2 font-manrope text-sm font-semibold text-stone-900">
+              {actual.icono} {actual.nombre}
+            </span>
+          </div>
         </header>
 
-        <main className={`mx-auto max-w-5xl px-4 py-6 sm:px-8 md:py-10 ${gestionDisponible ? 'pb-28 md:pb-10' : ''}`}>
+        <main className={`mx-auto max-w-6xl px-4 py-6 sm:px-8 md:py-8 ${gestionDisponible ? 'pb-28 md:pb-10' : ''}`}>
           {actual.id === 'inicio' && (
             <InicioAdmin
               onNuevoEvento={nuevoEvento}
@@ -367,27 +419,27 @@ export default function AdminApp() {
       {gestionDisponible && (
         <>
           {/* Barra de abajo (celular): lo más usado, con el micrófono en el centro */}
-          <nav className="fixed inset-x-0 bottom-0 z-20 grid h-16 grid-cols-5 items-end border-t border-stone-300 bg-white md:hidden" aria-label="Atajos">
+          <nav className="fixed inset-x-3 bottom-2 z-20 grid h-16 grid-cols-5 items-center rounded-full border border-stone-200/70 bg-white px-1.5 shadow-[0_8px_30px_rgba(26,26,26,0.14)] md:hidden" aria-label="Atajos">
             {([
-              ['inicio', 'Inicio', <House key="i" size={22} />],
-              ['eventos', 'Eventos', <PartyPopper key="e" size={22} />],
+              ['inicio', 'Inicio', <House key="i" size={20} />],
+              ['eventos', 'Eventos', <PartyPopper key="e" size={20} />],
             ] as const).map(([id, texto, icono]) => (
-              <button key={id} type="button" onClick={() => irA(id)} aria-current={actual.id === id ? 'page' : undefined} className={`flex h-16 flex-col items-center justify-center gap-0.5 font-manrope text-[11px] font-semibold ${actual.id === id ? 'text-emerald-700' : 'text-stone-500'}`}>
+              <button key={id} type="button" onClick={() => irA(id)} aria-current={actual.id === id ? 'page' : undefined} className={`flex h-[52px] flex-col items-center justify-center gap-0.5 rounded-full font-manrope text-[11px] font-semibold ${actual.id === id ? 'bg-stone-900 text-white' : 'text-stone-500'}`}>
                 {icono}
                 {texto}
               </button>
             ))}
             <div className="flex justify-center">
-              <button type="button" onClick={() => setVozAbierta(true)} className="-mt-6 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-600 text-white shadow-lg ring-4 ring-white active:scale-95" aria-label="Hablar">
+              <button type="button" onClick={() => setVozAbierta(true)} className="-mt-7 flex h-16 w-16 items-center justify-center rounded-full bg-acento-amarillo text-stone-900 shadow-lg ring-4 ring-white active:scale-95" aria-label="Hablar">
                 <Mic size={28} />
               </button>
             </div>
-            <button type="button" onClick={() => irA('calendario')} aria-current={actual.id === 'calendario' ? 'page' : undefined} className={`flex h-16 flex-col items-center justify-center gap-0.5 font-manrope text-[11px] font-semibold ${actual.id === 'calendario' ? 'text-emerald-700' : 'text-stone-500'}`}>
-              <CalendarDays size={22} />
+            <button type="button" onClick={() => irA('calendario')} aria-current={actual.id === 'calendario' ? 'page' : undefined} className={`flex h-[52px] flex-col items-center justify-center gap-0.5 rounded-full font-manrope text-[11px] font-semibold ${actual.id === 'calendario' ? 'bg-stone-900 text-white' : 'text-stone-500'}`}>
+              <CalendarDays size={20} />
               Calendario
             </button>
-            <button type="button" onClick={() => setMenuAbierto(true)} className="flex h-16 flex-col items-center justify-center gap-0.5 font-manrope text-[11px] font-semibold text-stone-500">
-              <Menu size={22} />
+            <button type="button" onClick={() => setMenuAbierto(true)} className="flex h-[52px] flex-col items-center justify-center gap-0.5 rounded-full font-manrope text-[11px] font-semibold text-stone-500">
+              <Menu size={20} />
               Más
             </button>
           </nav>

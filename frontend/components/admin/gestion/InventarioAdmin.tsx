@@ -120,7 +120,9 @@ export default function InventarioAdmin() {
   return (
     <div>
       <Encabezado
+        sobretitulo="Alquileres"
         titulo="Inventario"
+        acento="propio"
         descripcion="Lo que tenés propio. Nunca limita los alquileres: si falta, se marca como subalquilado. Lo que dice “sin límite” no se controla."
         accion={
           <button type="button" className={BTN_PRIMARIO} onClick={() => setEdicion({ ...NUEVO })}>

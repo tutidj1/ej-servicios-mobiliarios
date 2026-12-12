@@ -82,6 +82,20 @@ html.lenis, html.lenis body { height: auto; }
 html.lenis, html.lenis body { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
 
+/* Panel de gestión: títulos en letra de palo, con la segunda palabra en cursiva */
+.panel-ej h1,
+.panel-ej h2 {
+  font-family: var(--font-manrope), sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.panel-ej .titulo-acento {
+  font-family: var(--font-acento), var(--font-playfair), serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
 /* EJ Casa: sacudida suave al equivocarse de PIN */
 @keyframes sacudir {
   0%, 100% { transform: translateX(0); }

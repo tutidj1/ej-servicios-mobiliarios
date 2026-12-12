@@ -140,7 +140,9 @@ export default function ClientesAdmin() {
   return (
     <div>
       <Encabezado
+        sobretitulo="Alquileres"
         titulo="Clientes"
+        acento="y contactos"
         descripcion="Todos los clientes, vengan de la web, Instagram, Facebook, WhatsApp o recomendación."
         accion={
           <button type="button" className={BTN_PRIMARIO} onClick={() => setEdicion({ ...CLIENTE_VACIO })}>
@@ -171,9 +173,12 @@ export default function ClientesAdmin() {
 
       {cargando && <p className="font-manrope text-sm text-stone-600">Cargando…</p>}
       {!cargando && clientes.length === 0 && <div className={`${TARJETA} text-center font-manrope text-sm text-stone-600`}>No hay clientes para mostrar.</div>}
-      <div className="space-y-3">
+      <div className={clientes.length ? `${TARJETA} divide-y divide-stone-100 !py-1` : ''}>
         {clientes.map((c) => (
-          <article key={c.id} className={`${TARJETA} flex items-center gap-3`}>
+          <article key={c.id} className="flex items-center gap-3 py-3">
+            <span className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full bg-amber-100 font-manrope text-sm font-bold text-stone-900 sm:flex" aria-hidden>
+              {c.nombre_apellido.trim().split(/\s+/).slice(0, 2).map((p) => p[0]).join('').toUpperCase()}
+            </span>
             <button type="button" className="min-w-0 flex-1 text-left" onClick={() => setEdicion({ ...c })}>
               <p className="font-manrope text-base font-semibold text-stone-900 break-words">{c.nombre_apellido}</p>
               <p className="font-manrope text-sm text-stone-500">
