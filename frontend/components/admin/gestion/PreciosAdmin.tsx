@@ -68,7 +68,7 @@ function TarjetaItem({ it }: { it: EstadisticaItem }) {
 
       {!unPrecio && (
         <>
-          <button type="button" onClick={() => setAbierto(!abierto)} className="mt-2 min-h-[44px] font-manrope text-sm font-semibold text-emerald-800 underline">
+          <button type="button" onClick={() => setAbierto(!abierto)} className="mt-2 min-h-[44px] font-manrope text-sm font-semibold text-stone-900 underline">
             {abierto ? 'Ocultar el detalle' : 'Ver cada precio'}
           </button>
           {abierto && (

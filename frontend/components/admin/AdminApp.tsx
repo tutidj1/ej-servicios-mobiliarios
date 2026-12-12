@@ -80,9 +80,7 @@ async function consultarRol(): Promise<{ rol: Rol; gestionDisponible: boolean } 
 function Marca({ oscuro = false }: { oscuro?: boolean }) {
   return (
     <div className="flex items-center gap-3">
-      <div className="h-11 w-11 shrink-0 rounded-2xl bg-acento-amarillo text-stone-900 flex items-center justify-center font-playfair font-bold text-lg">
-        EJ
-      </div>
+      <img src="/logo/isotipo.png" alt="EJ" className="h-12 w-auto shrink-0" />
       <div className="leading-tight">
         <p className={`font-playfair font-bold text-base ${oscuro ? 'text-white' : 'text-stone-900'}`}>Panel Administrador</p>
         <p className={`font-manrope text-xs ${oscuro ? 'text-stone-400' : 'text-stone-500'}`}>EJ Servicios Mobiliarios</p>
@@ -179,7 +177,7 @@ export default function AdminApp() {
   };
 
   const pantallaCentrada = (contenido: React.ReactNode) => (
-    <main className="min-h-dvh flex items-center justify-center px-5 py-10 bg-stone-900">{contenido}</main>
+    <main className="panel-ej min-h-dvh flex items-center justify-center px-5 py-10 bg-stone-900">{contenido}</main>
   );
 
   if (cargando) {
@@ -189,10 +187,8 @@ export default function AdminApp() {
   // Sin sesión: pantalla de ingreso (el formulario está vacío; las credenciales no están en el código)
   if (!sesion) {
     return pantallaCentrada(
-      <div className="panel-ej w-full max-w-sm rounded-3xl bg-white p-7 shadow-2xl">
-        <div className="mb-6">
-          <Marca />
-        </div>
+      <div className="w-full max-w-sm rounded-3xl bg-white p-7 shadow-2xl">
+        <img src="/logo/logo-completo.png" alt="EJ, exclusivo para vos" className="mx-auto mb-6 h-36 w-auto" />
         <h1 className="font-playfair text-2xl font-bold text-stone-900 mb-1">Ingresar</h1>
         <p className="font-manrope text-sm text-stone-600 mb-6">Acceso solo para el equipo de EJ.</p>
 
@@ -253,7 +249,7 @@ export default function AdminApp() {
   const redondo = 'flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-stone-200 bg-white text-stone-700 hover:bg-stone-50';
 
   return (
-    <div className="panel-ej min-h-dvh bg-crema-base">
+    <div className="panel-ej min-h-dvh bg-stone-50">
       {/* Fondo oscuro detrás del menú en celular */}
       {menuAbierto && (
         <div className="fixed inset-0 z-30 bg-black/50 md:hidden" onClick={() => setMenuAbierto(false)} aria-hidden="true" />
@@ -386,7 +382,7 @@ export default function AdminApp() {
         {/* Barra superior (solo celular) */}
         <header className="sticky top-0 z-20 px-3 pt-2 md:hidden">
           <div className="flex items-center gap-3 rounded-full border border-stone-200/70 bg-white py-1.5 pl-1.5 pr-4 shadow-md">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-acento-amarillo font-playfair text-sm font-bold">EJ</span>
+            <img src="/logo/isotipo.png" alt="EJ" className="ml-2 h-9 w-auto" />
             <span className="flex items-center gap-2 font-manrope text-sm font-semibold text-stone-900">
               {actual.icono} {actual.nombre}
             </span>
@@ -430,7 +426,7 @@ export default function AdminApp() {
               </button>
             ))}
             <div className="flex justify-center">
-              <button type="button" onClick={() => setVozAbierta(true)} className="-mt-7 flex h-16 w-16 items-center justify-center rounded-full bg-acento-amarillo text-stone-900 shadow-lg ring-4 ring-white active:scale-95" aria-label="Hablar">
+              <button type="button" onClick={() => setVozAbierta(true)} className="-mt-7 flex h-16 w-16 items-center justify-center rounded-full bg-stone-900 text-stone-50 shadow-lg ring-4 ring-white active:scale-95" aria-label="Hablar">
                 <Mic size={28} />
               </button>
             </div>

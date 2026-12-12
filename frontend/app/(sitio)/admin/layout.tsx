@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
-import { Playfair_Display } from 'next/font/google';
+import { Inter, Playfair_Display } from 'next/font/google';
 
+const texto = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 // Cursiva de los títulos del panel (la web pública no la descarga)
 const acento = Playfair_Display({ subsets: ['latin'], weight: ['500'], style: ['italic'], variable: '--font-acento', display: 'swap' });
 
@@ -11,5 +12,5 @@ export const metadata: Metadata = {
 };
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  return <div className={acento.variable}>{children}</div>;
+  return <div className={`${texto.variable} ${acento.variable}`}>{children}</div>;
 }

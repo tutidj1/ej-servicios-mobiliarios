@@ -120,3 +120,31 @@ export function cuando(dia: string, hoy: string): string {
   if (d === 1) return 'Mañana';
   return fechaCorta(dia);
 }
+
+export interface CobroPendiente {
+  eventoId: string;
+  cliente: string;
+  fecha_evento: string;
+  /** El evento ya terminó (la devolución fue antes de hoy). */
+  terminado: boolean;
+  /** Lo que falta cobrar, en pesos. */
+  falta: number;
+}
+
+/**
+ * Eventos con plata sin cobrar, para marcarlos como cobrados desde Inicio.
+ * No cuentan los presupuestos ni los cancelados. Primero los que ya terminaron, del más viejo al más nuevo.
+ */
+export function cobrosPendientes(eventos: EventoPanel[], hoy: string): CobroPendiente[] {
+  return eventos
+    .filter((e) => e.estado !== 'presupuesto' && e.estado !== 'cancelado')
+    .map((e) => ({
+      eventoId: e.id,
+      cliente: e.cliente,
+      fecha_evento: e.fecha_evento,
+      terminado: e.fecha_devolucion < hoy,
+      falta: Math.round((e.total - e.cobrado) * 100) / 100,
+    }))
+    .filter((c) => c.falta > 0)
+    .sort((a, b) => Number(b.terminado) - Number(a.terminado) || a.fecha_evento.localeCompare(b.fecha_evento));
+}

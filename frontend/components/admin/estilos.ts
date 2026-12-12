@@ -7,9 +7,9 @@ export const AYUDA = 'mt-1.5 text-xs text-stone-500 font-manrope leading-relaxed
 
 const BTN_BASE =
   'inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-full font-manrope text-sm font-semibold transition active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none';
-export const BTN_PRIMARIO = `${BTN_BASE} bg-acento-amarillo text-stone-900 hover:bg-amber-400 shadow-sm`;
-export const BTN_SECUNDARIO = `${BTN_BASE} bg-white text-stone-800 border border-stone-200 hover:bg-stone-50`;
-export const BTN_OSCURO = `${BTN_BASE} bg-stone-900 text-white hover:bg-stone-800`;
+export const BTN_PRIMARIO = `${BTN_BASE} bg-stone-900 text-stone-50 hover:bg-stone-800 shadow-sm`;
+export const BTN_SECUNDARIO = `${BTN_BASE} bg-white text-stone-700 border border-stone-300 hover:bg-stone-100`;
+export const BTN_OSCURO = `${BTN_BASE} bg-stone-900 text-stone-50 hover:bg-stone-800`;
 export const BTN_PELIGRO = `${BTN_BASE} bg-red-600 text-white hover:bg-red-700 shadow-sm`;
 export const BTN_PELIGRO_SUAVE = `${BTN_BASE} bg-red-50 text-red-700 border border-red-200 hover:bg-red-100`;
 

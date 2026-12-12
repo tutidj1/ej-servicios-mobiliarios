@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { avisos, cuando, diasEntre, movimientos, resumenMes, type EventoPanel } from './panelInicio';
+import { avisos, cobrosPendientes, cuando, diasEntre, movimientos, resumenMes, type EventoPanel } from './panelInicio';
 
 const HOY = '2026-11-10';
 
@@ -121,5 +121,18 @@ describe('cómo se lee la fecha', () => {
     expect(cuando('2026-11-10', HOY)).toBe('Hoy');
     expect(cuando('2026-11-11', HOY)).toBe('Mañana');
     expect(cuando('2026-11-14', HOY)).toBe('14/11/2026');
+  });
+});
+
+describe('cobros pendientes', () => {
+  it('lista lo que falta cobrar, primero lo que ya terminó', () => {
+    const r = cobrosPendientes([
+      ev({ id: 'futuro', cobrado: 30000 }),
+      ev({ id: 'terminado', estado: 'devuelto', fecha_evento: '2026-11-01', fecha_devolucion: '2026-11-02' }),
+      ev({ id: 'pagado', cobrado: 100000 }),
+      ev({ id: 'presu', estado: 'presupuesto' }),
+      ev({ id: 'baja', estado: 'cancelado' }),
+    ], HOY);
+    expect(r.map((c) => [c.eventoId, c.falta, c.terminado])).toEqual([['terminado', 100000, true], ['futuro', 70000, false]]);
   });
 });

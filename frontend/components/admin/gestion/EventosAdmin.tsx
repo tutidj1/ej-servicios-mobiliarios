@@ -134,7 +134,7 @@ function AltaRapida({ onCreado, onCancelar }: { onCreado: (id: string) => void; 
         {cliente ? (
           <div className="flex items-center justify-between rounded-lg border border-emerald-300 bg-emerald-50 p-3 font-manrope">
             <span><strong>{cliente.nombre_apellido}</strong> {cliente.telefono && <span className="text-stone-600">· {cliente.telefono}</span>}</span>
-            <button type="button" className="text-sm font-semibold text-emerald-800 underline" onClick={() => { setCliente(null); setBusqueda(''); }}>Cambiar</button>
+            <button type="button" className="text-sm font-semibold text-stone-900 underline" onClick={() => { setCliente(null); setBusqueda(''); }}>Cambiar</button>
           </div>
         ) : nuevoCliente ? (
           <div className="rounded-xl border border-stone-200 bg-stone-50 p-4">

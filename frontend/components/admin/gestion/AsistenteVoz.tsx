@@ -299,7 +299,7 @@ export default function AsistenteVoz({
                 <button
                   type="button"
                   onClick={escuchando ? detener : escuchar}
-                  className={`flex h-24 w-24 items-center justify-center rounded-full text-white shadow-lg transition active:scale-95 ${escuchando ? 'animate-pulse bg-red-600' : 'bg-emerald-600 hover:bg-emerald-700'}`}
+                  className={`flex h-24 w-24 items-center justify-center rounded-full text-white shadow-lg transition active:scale-95 ${escuchando ? 'animate-pulse bg-red-600' : 'bg-stone-900 hover:bg-stone-800'}`}
                   aria-label={escuchando ? 'Dejar de escuchar' : 'Empezar a hablar'}
                 >
                   {escuchando ? <Square size={32} fill="currentColor" /> : <Mic size={38} />}
@@ -329,7 +329,7 @@ export default function AsistenteVoz({
                 <p className={ETIQUETA}>¿Qué es?{form.intencion === 'desconocido' && <span className="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-[11px] font-bold text-amber-800">No lo entendí: elegí</span>}</p>
                 <div className="flex flex-wrap gap-2">
                   {(Object.keys(NOMBRE_INTENCION) as (keyof typeof NOMBRE_INTENCION)[]).map((k) => (
-                    <button key={k} type="button" aria-pressed={form.intencion === k} onClick={() => cambiar({ intencion: k })} className={`min-h-[48px] rounded-xl px-4 text-sm font-semibold ${form.intencion === k ? 'bg-emerald-600 text-white' : 'border border-stone-300 bg-white text-stone-800'}`}>
+                    <button key={k} type="button" aria-pressed={form.intencion === k} onClick={() => cambiar({ intencion: k })} className={`min-h-[48px] rounded-xl px-4 text-sm font-semibold ${form.intencion === k ? 'bg-stone-900 text-stone-50' : 'border border-stone-300 bg-white text-stone-800'}`}>
                       {NOMBRE_INTENCION[k]}
                     </button>
                   ))}

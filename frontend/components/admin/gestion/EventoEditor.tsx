@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { AlertTriangle, ArrowLeft, FileDown, Lock, MessageCircle, Plus, Send, Sparkles, Trash2, Unlock, X } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, FileDown, Lock, MessageCircle, Plus, Send, Sparkles, Trash2, Unlock, X, Undo2 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { linkWhatsappCliente } from '@/lib/phone';
 import {
@@ -15,6 +15,7 @@ import {
   repartirCantidad,
   resultadoEvento,
   sugerirCantidad,
+  fechaCorta,
 } from '@/lib/gestion/calculos';
 import {
   COLOR_ESTADO_EVENTO,
@@ -65,7 +66,14 @@ const SIGUIENTE: Partial<Record<EstadoEvento, { estado: EstadoEvento; texto: str
   entregado: { estado: 'devuelto', texto: 'Marcar como devuelto' },
 };
 
-const CELDA = 'w-full min-h-[44px] rounded-lg border border-stone-300 bg-white px-3 text-base font-manrope tabular-nums outline-none focus:border-emerald-600';
+// Para deshacer un toque por error
+const ANTERIOR: Partial<Record<EstadoEvento, EstadoEvento>> = {
+  confirmado: 'presupuesto',
+  entregado: 'confirmado',
+  devuelto: 'entregado',
+};
+
+const CELDA = 'w-full min-h-[44px] rounded-lg border border-stone-300 bg-white px-3 text-base font-manrope tabular-nums outline-none focus:border-stone-900';
 
 /** Artículo interno donde se guarda la parte del total que no tiene el detalle de precios (ver "Total acordado"). */
 export const ARTICULO_TOTAL_ACORDADO = 'Total acordado (sin detalle de precios)';
@@ -427,6 +435,10 @@ export default function EventoEditor({ id, esAdmin, onVolver }: { id: string; es
 
   const cambiarEstado = async (nuevo: EstadoEvento) => {
     if (!evento || nuevo === evento.estado) return;
+    // Avanzar antes de la fecha suele ser un toque de más: se pregunta primero
+    const avanza = ESTADOS_EVENTO.indexOf(nuevo) > ESTADOS_EVENTO.indexOf(evento.estado);
+    const fecha = nuevo === 'entregado' ? evento.fecha_entrega : nuevo === 'devuelto' ? evento.fecha_devolucion : null;
+    if (avanza && fecha && fecha > hoyArgentina() && !window.confirm(`La fecha de ${nuevo === 'entregado' ? 'entrega' : 'devolución'} es el ${fechaCorta(fecha)}, todavía no llegó. ¿Marcarlo igual como ${nuevo}?`)) return;
     if (cambios && !(await guardar())) return;
     setGuardando(true);
     const { data, error } = await supabase.rpc('cambiar_estado_evento', { p_evento: id, p_estado: nuevo });
@@ -697,6 +709,12 @@ export default function EventoEditor({ id, esAdmin, onVolver }: { id: string; es
             {SIGUIENTE[evento.estado]!.texto}
           </button>
         )}
+        {ANTERIOR[evento.estado] && !cerrado && (
+          <button type="button" disabled={guardando} onClick={() => cambiarEstado(ANTERIOR[evento.estado]!)} className={`${BTN_SECUNDARIO} min-h-[48px] w-full`}>
+            <Undo2 size={18} />
+            {evento.estado === 'devuelto' ? 'Devuelto · tocá para volver a entregado' : `Deshacer: volver a ${ANTERIOR[evento.estado]}`}
+          </button>
+        )}
         {evento.estado !== 'cancelado' && (
           <div className="space-y-2">
             <p className="font-manrope text-[11px] font-semibold uppercase tracking-wide text-stone-500">Documento para el cliente</p>
@@ -761,7 +779,7 @@ export default function EventoEditor({ id, esAdmin, onVolver }: { id: string; es
               <p className="text-sm text-stone-600">
                 {cliente.telefono || 'sin teléfono'}{cliente.dni ? ` · DNI ${cliente.dni}` : ' · sin DNI'} · <span className="capitalize">{cliente.canal_origen}</span>
               </p>
-              <button type="button" className="mt-1 text-sm font-semibold text-emerald-800 underline" onClick={() => setEditandoCliente({ ...cliente })}>Editar datos del cliente</button>
+              <button type="button" className="mt-1 text-sm font-semibold text-stone-900 underline" onClick={() => setEditandoCliente({ ...cliente })}>Editar datos del cliente</button>
             </div>
             {cliente.telefono && (
               <a href={linkWhatsappCliente(cliente.telefono)} target="_blank" rel="noopener noreferrer" className={BTN_PRIMARIO} aria-label="Abrir WhatsApp">
@@ -913,7 +931,7 @@ export default function EventoEditor({ id, esAdmin, onVolver }: { id: string; es
                       onChange={(e) => cambiarLinea(l.item_id, { precioTexto: e.target.value })}
                     />
                     {sugerido !== undefined && !l.precioTexto && !bloqueado && (
-                      <button type="button" className="mt-1 text-xs font-semibold text-emerald-800 underline" onClick={() => cambiarLinea(l.item_id, { precioTexto: mostrarMonto(sugerido) })}>
+                      <button type="button" className="mt-1 text-xs font-semibold text-stone-900 underline" onClick={() => cambiarLinea(l.item_id, { precioTexto: mostrarMonto(sugerido) })}>
                         Usar {pesos(Math.round(sugerido * 100))}
                       </button>
                     )}
@@ -978,7 +996,7 @@ export default function EventoEditor({ id, esAdmin, onVolver }: { id: string; es
             <p className="mt-2 font-manrope text-xs text-stone-600">Sin detalle de precios: {pesos(Math.round(ajusteTotal * 100))}.</p>
           )}
           {totalTexto && !bloqueado && (
-            <button type="button" className="mt-1 min-h-[44px] font-manrope text-sm font-semibold text-emerald-800 underline" onClick={() => { setTotalTexto(''); setCambios(true); }}>
+            <button type="button" className="mt-1 min-h-[44px] font-manrope text-sm font-semibold text-stone-900 underline" onClick={() => { setTotalTexto(''); setCambios(true); }}>
               Calcular el total solo (con los precios de arriba)
             </button>
           )}

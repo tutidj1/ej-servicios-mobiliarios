@@ -71,9 +71,8 @@ export default function Navbar({ onOpenCotizar, cotizarHref, solida = false }: N
       <nav className={`fixed top-0 left-0 w-full z-40 transition-all duration-300 ${scrolled ? 'bg-crema-base/80 backdrop-blur-md border-b border-gris-borde py-4' : 'bg-transparent py-6'}`} data-scrolled={scrolled ? 'true' : 'false'}>
         <div className="max-w-7xl 2xl:max-w-[1600px] mx-auto px-6 flex items-center justify-between">
           <a href="/" className="flex items-center gap-3" aria-label="EJ Servicios Mobiliarios, inicio">
-            <div className="w-10 h-10 rounded-none bg-negro-carbon flex items-center justify-between text-crema-base font-playfair font-bold text-lg select-none px-2.5 shrink-0">
-              <span>EJ</span>
-            </div>
+            {/* Sobre la foto de portada va en crema; con fondo claro, en carbón */}
+            <img src={scrolled ? '/logo/isotipo.png' : '/logo/isotipo-crema.png'} alt="" width={45} height={48} className="h-12 w-auto shrink-0 select-none" />
             <div className="hidden sm:flex xl:hidden 2xl:flex flex-col text-left gap-0.5">
               <span className={`font-playfair font-bold text-sm tracking-wide uppercase transition-colors duration-300 ${scrolled ? 'text-negro-carbon' : 'md:text-blanco-puro text-negro-carbon'}`}>
                 EJ Servicios Mobiliarios
@@ -125,9 +124,7 @@ export default function Navbar({ onOpenCotizar, cotizarHref, solida = false }: N
         <div className="flex flex-col gap-8">
           <div className="flex items-center justify-between border-b border-gris-borde pb-4">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-negro-carbon flex items-center justify-center text-crema-base font-playfair font-bold text-sm">
-                EJ
-              </div>
+              <img src="/logo/isotipo.png" alt="" className="h-10 w-auto" />
               <span className="font-playfair font-bold text-xs uppercase text-negro-carbon">
                 EJ Mobiliarios
               </span>
