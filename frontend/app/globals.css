@@ -4,10 +4,10 @@
 
 :root {
   --negro-carbon: #2E2C29;      /* Carbón del logo: texto principal, headers, footer */
-  --crema-base: #F5E6D0;         /* Crema del logo: fondo principal */
+  --crema-base: #F5F1EA;         /* Fondo principal */
   --blanco-puro: #FFFFFF;        /* Cards, secciones de contraste */
   --gris-suave: #5E5446;         /* Textos secundarios */
-  --gris-borde: #E3CFAE;         /* Bordes finos */
+  --gris-borde: #E5E5E5;         /* Bordes finos */
   --acento-amarillo: #DDC39E;    /* Dorado suave de la marca (botón principal y promo) */
 }
 
