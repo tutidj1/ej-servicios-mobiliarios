@@ -1,24 +1,22 @@
 import type { Metadata, Viewport } from 'next';
-import { Barlow_Condensed, Barlow } from 'next/font/google';
+import { Outfit } from 'next/font/google';
 import '../globals.css';
 import Script from 'next/script';
 import MedirWhatsapp from '@/components/MedirWhatsapp';
 import ScrollSuave from "@/components/ScrollSuave";
 import { HOME_DESCRIPTION, HOME_TITLE, OG_IMAGE, SITE_NAME, SITE_URL } from '@/lib/site';
 
-// Títulos: estilo condensado y en mayúsculas, parecido al de las marcas deportivas (variable histórica: --font-playfair)
-const playfair = Barlow_Condensed({
+// Una sola familia geométrica y liviana, parecida a la de las marcas de lujo (variables históricas: --font-playfair y --font-manrope)
+const outfitTitulos = Outfit({
   subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  style: ['normal', 'italic'],
+  weight: ['300', '400', '500', '600'],
   variable: '--font-playfair',
   display: 'swap',
 });
 
-// Texto: grotesca de proporciones tipo DIN, limpia y legible (variable histórica: --font-manrope)
-const manrope = Barlow({
+const outfitTexto = Outfit({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['300', '400', '500', '600', '700'],
   variable: '--font-manrope',
   display: 'swap',
 });
@@ -82,7 +80,7 @@ export default function RootLayout({
   const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID || '1152161817444763';
 
   return (
-    <html lang="es-AR" className={`${playfair.variable} ${manrope.variable} tipo-ej scroll-smooth`}>
+    <html lang="es-AR" className={`${outfitTitulos.variable} ${outfitTexto.variable} tipo-ej scroll-smooth`}>
       <head>
         <link rel="preconnect" href="https://zwojxvbckhhzxhdlblfr.supabase.co" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://connect.facebook.net" crossOrigin="anonymous" />

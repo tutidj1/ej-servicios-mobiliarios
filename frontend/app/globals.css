@@ -26,12 +26,16 @@
   }
 }
 
-/* Web pública: títulos en mayúsculas, estilo condensado. El panel y /casa no lo usan. */
-.tipo-ej h1, .tipo-ej h2, .tipo-ej h3 {
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
-  font-weight: 700;
-  line-height: 1.05;
+/* Web pública: títulos livianos y juntitos, estilo tienda de lujo. El panel y /casa no lo usan. */
+.tipo-ej h1, .tipo-ej h2 {
+  letter-spacing: -0.025em;
+  font-weight: 300;
+  line-height: 1.1;
+}
+.tipo-ej h3 {
+  letter-spacing: -0.01em;
+  font-weight: 400;
+  line-height: 1.2;
 }
 .tipo-ej .panel-ej h1, .tipo-ej .panel-ej h2, .tipo-ej .panel-ej h3 {
   text-transform: none;
