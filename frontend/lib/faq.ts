@@ -29,7 +29,7 @@ export const faqs = [
   {
     question: '¿Pueden entregarme y retirar el pedido a domicilio?',
     answer:
-      'Sí. Flete incluido. Si preferís, podés retirar el pedido vos, sin costo de flete.',
+      'Sí. El flete es opcional: lo llevamos y lo retiramos en tu domicilio, o si preferís podés retirar el pedido vos.',
   },
   {
     question: '¿Cómo pido una cotización?',

@@ -57,7 +57,7 @@ export const paginasEvento: PaginaEvento[] = [
       {
         titulo: 'Entrega, retiro y lavado',
         parrafos: [
-          'Lo llevamos al lugar del casamiento. Flete incluido. Si preferís, podés retirar el pedido vos, sin costo de flete. Cuando termina la fiesta, retiramos la vajilla y la mantelería usadas y las lavamos en nuestras instalaciones: ni vos ni tu familia tienen que lavar nada al día siguiente.',
+          'Lo llevamos al lugar del casamiento con flete opcional; si preferís, podés retirar el pedido vos. Cuando termina la fiesta, retiramos la vajilla y la mantelería usadas y las lavamos en nuestras instalaciones: ni vos ni tu familia tienen que lavar nada al día siguiente.',
           'Al finalizar hacemos el conteo de todo lo alquilado. Si algo se rompe o se pierde, se cobra el valor de reposición de la pieza.',
         ],
       },
@@ -111,7 +111,7 @@ export const paginasEvento: PaginaEvento[] = [
       {
         titulo: 'Sin lavar platos al terminar',
         parrafos: [
-          'Lo mejor de alquilar la vajilla es que después de soplar las velitas no te quedás con una pila de platos. Retiramos todo lo usado y lo lavamos nosotros. Lo llevamos y lo retiramos en tu domicilio con flete incluido. Si preferís, también podés pasar a buscar y devolver el pedido vos, sin costo de flete.',
+          'Lo mejor de alquilar la vajilla es que después de soplar las velitas no te quedás con una pila de platos. Retiramos todo lo usado y lo lavamos nosotros. Lo llevamos y lo retiramos en tu domicilio con flete opcional. Si preferís, también podés pasar a buscar y devolver el pedido vos.',
         ],
       },
     ],
@@ -130,7 +130,7 @@ export const paginasEvento: PaginaEvento[] = [
       {
         question: '¿Llevan el pedido a mi casa?',
         answer:
-          'Sí. Flete incluido. Si preferís, podés retirar el pedido vos, sin costo de flete.',
+          'Sí. El flete es opcional: lo llevamos y lo retiramos en tu domicilio, o si preferís podés retirar el pedido vos.',
       },
     ],
     mensajeWhatsapp:
@@ -164,7 +164,7 @@ export const paginasEvento: PaginaEvento[] = [
       {
         titulo: 'Sin preocuparte por el día después',
         parrafos: [
-          'Terminada la fiesta, pasamos a retirar la vajilla y la mantelería usadas y las lavamos en nuestras instalaciones. Hacemos el conteo de lo alquilado y, si alguna pieza se rompió o se perdió, se cobra el valor de reposición. Flete incluido. Si preferís, podés retirar el pedido vos, sin costo de flete.',
+          'Terminada la fiesta, pasamos a retirar la vajilla y la mantelería usadas y las lavamos en nuestras instalaciones. Hacemos el conteo de lo alquilado y, si alguna pieza se rompió o se perdió, se cobra el valor de reposición. El flete es opcional: si preferís, podés retirar el pedido vos.',
         ],
       },
     ],
