@@ -9,12 +9,12 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        'negro-carbon': '#1A1A1A',      // Texto principal, headers, footer
-        'crema-base': '#F5F1EA',         // Fondo principal
+        'negro-carbon': '#2E2C29',      // Carbón del logo: texto principal, headers, footer
+        'crema-base': '#F5E6D0',         // Crema del logo: fondo principal
         'blanco-puro': '#FFFFFF',        // Cards, secciones de contraste
-        'gris-suave': '#595959',         // Textos secundarios
-        'gris-borde': '#E5E5E5',         // Bordes finos
-        'acento-amarillo': 'rgb(var(--acento, 252 211 77) / <alpha-value>)',    // Banner de promo 25% OFF
+        'gris-suave': '#5E5446',         // Textos secundarios (marrón grisáceo de la marca)
+        'gris-borde': '#E3CFAE',         // Bordes finos (crema más oscuro)
+        'acento-amarillo': 'rgb(var(--acento, 221 195 158) / <alpha-value>)',    // Banner de promo 25% OFF
         // Grises "stone": el panel los cambia por la paleta de marca (ver .panel-ej en globals.css)
         stone: {
           50: 'rgb(var(--stone-50, 250 250 249) / <alpha-value>)',
