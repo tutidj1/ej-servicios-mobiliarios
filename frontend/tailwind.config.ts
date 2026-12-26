@@ -10,7 +10,7 @@ const config: Config = {
     extend: {
       colors: {
         'negro-carbon': '#2E2C29',      // Carbón del logo: texto principal, headers, footer
-        'crema-base': '#F5E6D0',         // Crema del logo: fondo principal
+        'crema-base': '#F5F1EA',         // Fondo principal
         'blanco-puro': '#FFFFFF',        // Cards, secciones de contraste
         'gris-suave': '#5E5446',         // Textos secundarios (marrón grisáceo de la marca)
         'gris-borde': '#E3CFAE',         // Bordes finos (crema más oscuro)
