@@ -3,12 +3,12 @@
 @tailwind utilities;
 
 :root {
-  --negro-carbon: #1A1A1A;      /* Texto principal, headers, footer */
-  --crema-base: #F5F1EA;         /* Fondo principal */
+  --negro-carbon: #2E2C29;      /* Carbón del logo: texto principal, headers, footer */
+  --crema-base: #F5E6D0;         /* Crema del logo: fondo principal */
   --blanco-puro: #FFFFFF;        /* Cards, secciones de contraste */
-  --gris-suave: #8A8A8A;         /* Textos secundarios */
-  --gris-borde: #E5E5E5;         /* Bordes finos */
-  --acento-amarillo: #FCD34D;    /* Solo para el banner de promo */
+  --gris-suave: #5E5446;         /* Textos secundarios */
+  --gris-borde: #E3CFAE;         /* Bordes finos */
+  --acento-amarillo: #DDC39E;    /* Dorado suave de la marca (botón principal y promo) */
 }
 
 @layer base {
