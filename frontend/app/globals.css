@@ -26,6 +26,19 @@
   }
 }
 
+/* Web pública: títulos en mayúsculas, estilo condensado. El panel y /casa no lo usan. */
+.tipo-ej h1, .tipo-ej h2, .tipo-ej h3 {
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  font-weight: 700;
+  line-height: 1.05;
+}
+.tipo-ej .panel-ej h1, .tipo-ej .panel-ej h2, .tipo-ej .panel-ej h3 {
+  text-transform: none;
+  letter-spacing: normal;
+  line-height: inherit;
+}
+
 /* Clases de utilidad personalizadas */
 .text-serif {
   font-family: var(--font-playfair), serif;
@@ -97,6 +110,7 @@ html.lenis, html.lenis body { scroll-behavior: auto !important; }
   --stone-950: 31 29 27;     /* #1F1D1B */
   --acento: 236 216 185;
   --font-manrope: var(--font-inter);
+  --font-playfair: var(--font-panel-titulos);
   font-family: var(--font-inter), sans-serif;
   color: #2E2C29;
 }

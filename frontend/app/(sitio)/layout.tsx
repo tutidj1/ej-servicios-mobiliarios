@@ -1,21 +1,22 @@
 import type { Metadata, Viewport } from 'next';
-import { Playfair_Display, Manrope } from 'next/font/google';
+import { Barlow_Condensed, Barlow } from 'next/font/google';
 import '../globals.css';
 import Script from 'next/script';
 import MedirWhatsapp from '@/components/MedirWhatsapp';
 import ScrollSuave from "@/components/ScrollSuave";
 import { HOME_DESCRIPTION, HOME_TITLE, OG_IMAGE, SITE_NAME, SITE_URL } from '@/lib/site';
 
-// Configuración de la fuente Playfair Display para títulos elegantes
-const playfair = Playfair_Display({
+// Títulos: estilo condensado y en mayúsculas, parecido al de las marcas deportivas (variable histórica: --font-playfair)
+const playfair = Barlow_Condensed({
   subsets: ['latin'],
   weight: ['500', '600', '700'],
+  style: ['normal', 'italic'],
   variable: '--font-playfair',
   display: 'swap',
 });
 
-// Configuración de la fuente Manrope para el cuerpo del texto moderno
-const manrope = Manrope({
+// Texto: grotesca de proporciones tipo DIN, limpia y legible (variable histórica: --font-manrope)
+const manrope = Barlow({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-manrope',
@@ -81,7 +82,7 @@ export default function RootLayout({
   const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID || '1152161817444763';
 
   return (
-    <html lang="es-AR" className={`${playfair.variable} ${manrope.variable} scroll-smooth`}>
+    <html lang="es-AR" className={`${playfair.variable} ${manrope.variable} tipo-ej scroll-smooth`}>
       <head>
         <link rel="preconnect" href="https://zwojxvbckhhzxhdlblfr.supabase.co" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://connect.facebook.net" crossOrigin="anonymous" />
