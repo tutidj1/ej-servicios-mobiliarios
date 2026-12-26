@@ -14,15 +14,18 @@ export const BANNERS_POR_DEFECTO: Record<string, Banner> = {
     etiqueta: 'Banner principal (inicio)',
     titulo: 'Exclusivo para vos',
     subtitulo: 'Llevamos, traemos y lavamos la vajilla. Vos solo disfrutá tu evento.',
-    imagen_url: '/hero-banner.png',
-    alt: 'Mesa larga de madera servida con platos, copas, velas y flores blancas en un salón',
+    imagen_url: '/images/evento-jardin.jpg',
+    alt: 'Mesas largas con mantel celeste, sillas blancas y centros de mesa armadas en un jardín para un evento',
   },
   nosotros: {
     clave: 'nosotros',
     etiqueta: 'Imagen de "Nuestra historia"',
     titulo: null,
     subtitulo: null,
-    imagen_url: '/images/emprendimiento-familiar.jpg',
-    alt: 'Vajilla EJ Servicios Mobiliarios',
+    imagen_url: '/images/evento-galeria.jpg',
+    alt: 'Mesas redondas con mantel negro y sillas blancas armadas en una galería con piso de madera',
   },
 };
+
+/** Imágenes que ya no existen (no eran de EJ). Si la tabla `banners` todavía las guarda, se usa la de respaldo. */
+export const IMAGENES_RETIRADAS = ['/hero-banner.png', '/images/emprendimiento-familiar.jpg'];
