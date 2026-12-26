@@ -40,10 +40,10 @@ export const Nosotros: React.FC<{ banner: Banner }> = ({ banner }) => {
             </p>
 
             {/* Stats Block */}
-            <div className="grid grid-cols-3 gap-6 border-t border-gris-borde pt-10">
+            <div className="grid grid-cols-3 gap-4 sm:gap-8 border-t border-gris-borde pt-10">
               {stats.map((stat, index) => (
                 <div key={index} className="text-left">
-                  <div className="font-playfair text-4xl sm:text-5xl font-bold text-negro-carbon mb-2">
+                  <div className="font-playfair text-2xl sm:text-4xl font-bold text-negro-carbon mb-2 whitespace-nowrap">
                     {stat.value}
                   </div>
                   <div className="font-manrope text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-gris-suave">
