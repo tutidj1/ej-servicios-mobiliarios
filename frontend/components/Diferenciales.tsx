@@ -10,7 +10,7 @@ export default function Diferenciales() {
       icon: <Truck className="w-8 h-8 text-negro-carbon stroke-[1.25]" />,
       title: 'Llevamos y traemos',
       description:
-        'Flete incluido. Si preferís, podés retirar el pedido vos, sin costo de flete.',
+        'Flete opcional: lo llevamos y lo retiramos en tu domicilio, o si preferís podés retirar el pedido vos.',
     },
     {
       icon: <Sparkles className="w-8 h-8 text-negro-carbon stroke-[1.25]" />,

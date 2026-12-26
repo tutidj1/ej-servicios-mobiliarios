@@ -35,7 +35,7 @@ export interface PaginaProducto {
 
 const ENTREGA_COMUN = [
   'Te llevamos y retiramos el pedido en el lugar del evento: salón, quinta o casa.',
-  'Flete incluido. Si preferís, podés retirar el pedido vos, sin costo de flete.',
+  'Flete opcional: lo llevamos y lo retiramos en tu domicilio, o si preferís podés retirar el pedido vos.',
   'Al terminar el evento hacemos el conteo de todo lo alquilado. Si algo se rompe o se pierde, se cobra el valor de reposición del producto.',
 ];
 

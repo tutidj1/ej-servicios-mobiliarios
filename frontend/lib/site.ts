@@ -15,7 +15,7 @@ export function linkWhatsappNegocio(mensaje?: string): string {
 // Title y description de la home (auditoría SEO, T4): title ≤ 60 y description ≤ 155 caracteres
 export const HOME_TITLE = 'Alquiler de sillas, vajilla y tablones en Santa Fe | EJ'; // 55
 export const HOME_DESCRIPTION =
-  'Alquiler de sillas, tablones, vajilla y mantelería para casamientos, cumpleaños y 15 años en Santa Fe. Flete incluido. Cotizá por WhatsApp.'; // 151
+  'Alquiler de sillas, tablones, vajilla y mantelería para casamientos, cumpleaños y 15 años en Santa Fe. Flete opcional. Cotizá por WhatsApp.'; // 151
 
 // Imagen para compartir (WhatsApp, Facebook): archivo propio del dominio, 1200x630.
 // URL absoluta fija al dominio para que nunca quede apuntando a un deploy de preview de Vercel.
