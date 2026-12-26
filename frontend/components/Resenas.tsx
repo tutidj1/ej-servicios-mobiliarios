@@ -14,6 +14,7 @@ const Resenas: React.FC = () => {
     { text: 'Muy buen serviciooooo!', author: 'Ignacio Quintana' },
   ];
   const URL_GOOGLE = 'https://www.google.com/maps/place/?q=place_id:ChIJ-7tp3vTB2m8Rx5uJvvuhc18';
+  const URL_DEJAR_RESENA = 'https://search.google.com/local/writereview?placeid=ChIJ-7tp3vTB2m8Rx5uJvvuhc18';
 
   return (
     <section className="bg-blanco-puro py-24 border-b border-gris-borde">
@@ -71,7 +72,15 @@ const Resenas: React.FC = () => {
           ))}
         </div>
 
-        <div className="mt-12 text-center">
+        <div className="mt-12 flex flex-col items-center gap-5 text-center">
+          <a
+            href={URL_DEJAR_RESENA}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block bg-negro-carbon px-8 py-4 font-manrope text-xs font-bold uppercase tracking-[0.2em] text-blanco-puro transition-colors hover:bg-negro-carbon/85"
+          >
+            Dejá tu opinión en Google
+          </a>
           <a
             href={URL_GOOGLE}
             target="_blank"
