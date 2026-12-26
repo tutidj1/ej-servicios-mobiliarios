@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { productosEstaticos, Producto } from '@/lib/productos';
 import { PROMO_POR_DEFECTO, PromoConfig } from '@/lib/promo';
-import { BANNERS_POR_DEFECTO, Banner } from '@/lib/banners';
+import { BANNERS_POR_DEFECTO, IMAGENES_RETIRADAS, Banner } from '@/lib/banners';
 
 // Lectura pública de datos para componentes de servidor (RLS permite SELECT a anon).
 // Si Supabase no responde se usa el catálogo estático / promo por defecto.
@@ -84,13 +84,14 @@ export async function getBanners(): Promise<Record<string, Banner>> {
     const resultado: Record<string, Banner> = { ...BANNERS_POR_DEFECTO };
     (data ?? []).forEach((b: any) => {
       const base = BANNERS_POR_DEFECTO[b.clave];
+      const retirada = IMAGENES_RETIRADAS.includes(b.imagen_url);
       resultado[b.clave] = {
         clave: b.clave,
         etiqueta: b.etiqueta || base?.etiqueta || b.clave,
         titulo: b.titulo ?? base?.titulo ?? null,
         subtitulo: b.subtitulo ?? base?.subtitulo ?? null,
-        imagen_url: b.imagen_url || base?.imagen_url || '',
-        alt: b.alt || base?.alt || '',
+        imagen_url: (!retirada && b.imagen_url) || base?.imagen_url || '',
+        alt: (!retirada && b.alt) || base?.alt || '',
       };
     });
     return resultado;
