@@ -5,23 +5,15 @@ import { motion } from 'framer-motion';
 import { Star, Quote } from 'lucide-react';
 
 const Resenas: React.FC = () => {
+  // Opiniones reales de la ficha de Google (EJ Servicio Mobiliario). Texto tal cual lo escribió cada cliente.
   const reviews = [
-    {
-      text: 'Alquilamos platos y vasos, impecable, buen precio, súper amable en todo momento.',
-      author: 'Cliente EJ',
-      event: 'Evento en Santa Fe',
-    },
-    {
-      text: 'Excelente servicio, rápida respuesta y muy buena predisposición. Lo recomiendo a todos mis contactos, gracias.',
-      author: 'Cliente EJ',
-      event: 'Evento en Santa Fe',
-    },
-    {
-      text: 'Excelente servicio. Muchas gracias.',
-      author: 'Cliente EJ',
-      event: 'Evento en Santa Fe',
-    },
+    { text: 'Muy bueno salón del galeón. También vajillas y enseres.', author: 'N.G.B servicio gastronomíco' },
+    { text: 'Excelente servicio! Me simplificaron el evento, puntualidad y atención muy cálida! Gracias', author: 'Nicolás Darío Quintana' },
+    { text: 'Contratamos el servicio para nuestra despedida de año. El nivel de atención y detalle a destacar. Super recomendable ♥', author: 'RRHH SIE Ingeniería' },
+    { text: 'Muy buen servicio, atención y calidad de las cosas, recomendable.', author: 'Kevin Fernandez' },
+    { text: 'Muy buen serviciooooo!', author: 'Ignacio Quintana' },
   ];
+  const URL_GOOGLE = 'https://www.google.com/maps/place/?q=place_id:ChIJ-7tp3vTB2m8Rx5uJvvuhc18';
 
   return (
     <section className="bg-blanco-puro py-24 border-b border-gris-borde">
@@ -30,18 +22,18 @@ const Resenas: React.FC = () => {
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
           <span className="font-manrope text-xs font-bold uppercase tracking-[0.2em] text-gris-suave mb-4 block">
-            Testimonios
+            Opiniones en Google
           </span>
           <h2 className="font-playfair text-4xl sm:text-5xl font-bold text-negro-carbon mb-6">
             Lo que dicen nuestros clientes
           </h2>
           <p className="font-manrope text-sm leading-relaxed text-gris-suave">
-            La confianza de las familias santafesinas es nuestro orgullo más grande. Compartimos la experiencia de quienes nos eligieron.
+            Opiniones reales de quienes nos eligieron, tal cual las publicaron en Google.
           </p>
         </div>
 
         {/* Reviews Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {reviews.map((review, index) => (
             <motion.div
               key={index}
@@ -72,11 +64,22 @@ const Resenas: React.FC = () => {
                   {review.author}
                 </span>
                 <span className="font-manrope text-[10px] text-gris-suave uppercase tracking-wider block mt-0.5">
-                  {review.event}
+                  Opinión en Google
                 </span>
               </div>
             </motion.div>
           ))}
+        </div>
+
+        <div className="mt-12 text-center">
+          <a
+            href={URL_GOOGLE}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-manrope text-xs font-bold uppercase tracking-[0.2em] text-negro-carbon underline underline-offset-4 hover:text-gris-suave"
+          >
+            Ver todas las opiniones en Google
+          </a>
         </div>
 
       </div>
