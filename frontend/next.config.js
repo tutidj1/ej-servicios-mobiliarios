@@ -63,8 +63,12 @@ const nextConfig = {
   },
   async redirects() {
     // La página de mantelería se llamaba "mantelería y copas": el enlace viejo lleva a la nueva
+    // (con www va directo al destino final, sin pasos de más)
     return [
+      { source: '/alquiler-de-manteleria-y-copas-santa-fe', has: [{ type: 'host', value: 'www.ejserviciomobiliarios.com' }], destination: 'https://ejserviciomobiliarios.com/alquiler-de-manteleria-santa-fe', permanent: true },
       { source: '/alquiler-de-manteleria-y-copas-santa-fe', destination: '/alquiler-de-manteleria-santa-fe', permanent: true },
+      // La versión con www se unifica con el dominio sin www
+      { source: '/:path*', has: [{ type: 'host', value: 'www.ejserviciomobiliarios.com' }], destination: 'https://ejserviciomobiliarios.com/:path*', permanent: true },
     ];
   },
   async headers() {
