@@ -119,13 +119,13 @@ const Catalogo: React.FC<CatalogoProps> = ({ productos, selectedProducts, onTogg
                     <ImagenProducto src={producto.imagen_url} alt={producto.nombre} />
 
                     {/* Badge Categoría */}
-                    <div className="absolute top-3 left-3 bg-blanco-puro/95 backdrop-blur-sm border border-gris-borde px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-negro-carbon z-10">
+                    <div className="absolute top-3 left-3 bg-blanco-puro border border-gris-borde px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-negro-carbon z-10">
                       {producto.categoria}
                     </div>
 
                     {/* Selección overlay */}
                     {isSelected && (
-                      <div className="absolute inset-0 bg-negro-carbon/25 backdrop-blur-[1px] flex items-center justify-center z-10">
+                      <div className="absolute inset-0 bg-negro-carbon/25 flex items-center justify-center z-10">
                         <div className="w-12 h-12 bg-blanco-puro text-negro-carbon flex items-center justify-center shadow-lg border border-negro-carbon">
                           <Check size={24} className="stroke-[2.5]" />
                         </div>
