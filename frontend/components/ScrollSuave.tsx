@@ -22,10 +22,10 @@ export default function ScrollSuave() {
     import('lenis').then(({ default: Lenis }) => {
       if (detenido) return;
       lenis = new Lenis({
-        duration: 1.15,
-        easing: (t: number) => 1 - Math.pow(1 - t, 3.2),
+        // Inercia por interpolación: cada cuadro se acerca un poco al destino (se siente más continuo que una animación por duración)
+        lerp: 0.085,
         smoothWheel: true,
-        wheelMultiplier: 0.9,
+        wheelMultiplier: 1,
       });
       (window as unknown as { __lenis?: unknown }).__lenis = lenis;
       const bucle = (tiempo: number) => {
