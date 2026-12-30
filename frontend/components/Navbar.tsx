@@ -68,8 +68,10 @@ export default function Navbar({ onOpenCotizar, cotizarHref, solida = false }: N
 
   return (
     <>
-      <nav className={`fixed top-0 left-0 w-full z-40 transition-all duration-300 ${scrolled ? 'bg-crema-base/95 border-b border-gris-borde py-4' : 'bg-transparent py-6'}`} data-scrolled={scrolled ? 'true' : 'false'}>
-        <div className="max-w-7xl 2xl:max-w-[1600px] mx-auto px-6 flex items-center justify-between">
+      <nav className={`fixed top-0 left-0 w-full z-40 transition-all duration-300 ${scrolled ? 'py-3' : 'py-6'}`} data-scrolled={scrolled ? 'true' : 'false'}>
+        {/* Fondo del menú al bajar: un degradé del color de la página que se desvanece hacia abajo (sin rectángulo marcado) */}
+        <div aria-hidden="true" className={`pointer-events-none absolute inset-x-0 top-0 -bottom-10 bg-gradient-to-b from-crema-base via-crema-base/80 to-transparent transition-opacity duration-300 ${scrolled ? 'opacity-100' : 'opacity-0'}`} />
+        <div className="relative max-w-7xl 2xl:max-w-[1600px] mx-auto px-6 flex items-center justify-between">
           <a href="/" className="flex items-center gap-3" aria-label="EJ Servicios Mobiliarios, inicio">
             {/* Isotipo sin caja de fondo: se integra al menú (claro sobre la foto, oscuro cuando el menú tiene fondo) */}
             <span className="relative block h-12 shrink-0 select-none">
