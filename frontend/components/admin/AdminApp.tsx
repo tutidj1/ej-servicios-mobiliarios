@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import {
+  BarChart3,
   Boxes,
   CalendarDays,
   ClipboardList,
@@ -29,6 +30,7 @@ import EventosAdmin from './gestion/EventosAdmin';
 import CalendarioAdmin from './gestion/CalendarioAdmin';
 import ClientesAdmin from './gestion/ClientesAdmin';
 import InventarioAdmin from './gestion/InventarioAdmin';
+import EstadisticasAdmin from './gestion/EstadisticasAdmin';
 import InicioAdmin from './gestion/InicioAdmin';
 import PreciosAdmin from './gestion/PreciosAdmin';
 import AsistenteVoz from './gestion/AsistenteVoz';
@@ -41,6 +43,7 @@ type Seccion =
   | 'clientes'
   | 'inventario'
   | 'precios'
+  | 'estadisticas'
   | 'cotizaciones'
   | 'productos'
   | 'banners'
@@ -56,6 +59,7 @@ const SECCIONES: { id: Seccion; nombre: string; icono: React.ReactNode; soloAdmi
   { id: 'clientes', nombre: 'Clientes', icono: <Users size={20} />, grupo: 'gestion' },
   { id: 'inventario', nombre: 'Stock', icono: <Boxes size={20} />, grupo: 'gestion' },
   { id: 'precios', nombre: 'Precios', icono: <TrendingUp size={20} />, grupo: 'gestion' },
+  { id: 'estadisticas', nombre: 'Estadísticas', icono: <BarChart3 size={20} />, grupo: 'gestion' },
   { id: 'cotizaciones', nombre: 'Cotizaciones web', icono: <ClipboardList size={20} />, grupo: 'web' },
   { id: 'productos', nombre: 'Productos', icono: <Package size={20} />, soloAdmin: true, grupo: 'web' },
   { id: 'banners', nombre: 'Banners', icono: <IconoImagen size={20} />, soloAdmin: true, grupo: 'web' },
@@ -403,6 +407,7 @@ export default function AdminApp() {
           {actual.id === 'clientes' && <ClientesAdmin />}
           {actual.id === 'inventario' && <InventarioAdmin />}
           {actual.id === 'precios' && <PreciosAdmin />}
+          {actual.id === 'estadisticas' && <EstadisticasAdmin onIrAPrecios={() => irA('precios')} />}
           {actual.id === 'cotizaciones' && (
             <CotizacionesAdmin puedeConvertir={gestionDisponible} puedeEliminar={esAdmin} onEventoCreado={abrirEvento} />
           )}

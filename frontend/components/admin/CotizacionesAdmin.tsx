@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight, MapPin, MessageCircle, PartyPopper, Phone, RefreshCw, Trash2, Users } from 'lucide-react';
+import { MapPin, MessageCircle, PartyPopper, Phone, RefreshCw, Trash2, Users } from 'lucide-react';
 import { mensajeError } from '@/lib/gestion/tipos';
 import { supabase } from '@/lib/supabase';
 import { linkWhatsappCliente } from '@/lib/phone';
@@ -9,14 +9,10 @@ import { formatearFecha } from '@/lib/services/whatsappService';
 import { Aviso, BTN_PELIGRO_SUAVE, BTN_PRIMARIO, BTN_SECUNDARIO, CAMPO, TARJETA } from './estilos';
 import {
   aTextoFecha,
-  conteoPorMes,
   desdeTextoFecha,
   enRango,
   etiquetaPeriodo,
   fechaHoraArgentina,
-  inicioMes,
-  moverPeriodo,
-  nombreMes,
   rangoPeriodo,
   type ModoPeriodo,
 } from '@/lib/gestion/periodos';
@@ -198,13 +194,6 @@ export default function CotizacionesAdmin({
   const rango = rangoPeriodo(modo, ancla);
   const delPeriodo = filas.filter((f) => enRango(new Date(f.created_at), rango));
   const visibles = filtro === 'todas' ? delPeriodo : delPeriodo.filter((f) => f.estado === filtro);
-  const porMes = conteoPorMes(filas.map((f) => new Date(f.created_at)));
-  const mesActivo = modo === 'mes' ? inicioMes(ancla).getTime() : null;
-
-  const elegirMes = (mes: Date) => {
-    setModo('mes');
-    setAncla(mes);
-  };
 
   return (
     <div>
@@ -218,81 +207,35 @@ export default function CotizacionesAdmin({
         }
       />
 
-      {/* Período: ver las cotizaciones de un día, una semana o un mes, y cuántas hubo en cada mes */}
-      <div className={`${TARJETA} mb-5`}>
-        <div className="flex flex-wrap gap-2">
+      {/* Período: Todas, mes, semana o día; se elige tocando el calendario del celular */}
+      <div className="mb-5 flex flex-wrap items-center gap-2">
+        <select
+          aria-label="Ver cotizaciones por"
+          value={modo}
+          onChange={(e) => setModo(e.target.value as ModoPeriodo)}
+          className={`${CAMPO} w-auto`}
+        >
           {MODOS.map((m) => (
-            <button
-              key={m.valor}
-              type="button"
-              onClick={() => {
-                setModo(m.valor);
-
-              }}
-              className={`min-h-[44px] rounded-full px-4 font-manrope text-sm font-semibold transition-colors ${
-                modo === m.valor ? 'bg-stone-900 text-white' : 'bg-white text-stone-700 border border-stone-300 hover:bg-stone-50'
-              }`}
-            >
-              {m.texto}
-            </button>
+            <option key={m.valor} value={m.valor}>{m.texto}</option>
           ))}
-        </div>
-
+        </select>
         {modo !== 'todo' && (
-          <div className="mt-4 flex flex-wrap items-center gap-2">
-            <button type="button" aria-label="Período anterior" onClick={() => setAncla(moverPeriodo(modo, ancla, -1))} className={`${BTN_SECUNDARIO} min-h-[44px] px-3`}>
-              <ChevronLeft size={18} />
-            </button>
-            <div className="min-w-0 flex-1 text-center">
-              <p className="font-playfair text-lg font-bold capitalize text-stone-900">{etiquetaPeriodo(modo, ancla)}</p>
-            </div>
-            <button type="button" aria-label="Período siguiente" onClick={() => setAncla(moverPeriodo(modo, ancla, 1))} className={`${BTN_SECUNDARIO} min-h-[44px] px-3`}>
-              <ChevronRight size={18} />
-            </button>
-            <input
-              type={modo === 'mes' ? 'month' : 'date'}
-              aria-label={modo === 'mes' ? 'Elegir mes' : 'Elegir fecha'}
-              value={modo === 'mes' ? aTextoFecha(ancla).slice(0, 7) : aTextoFecha(ancla)}
-              onChange={(e) => {
-                const d = desdeTextoFecha(modo === 'mes' ? `${e.target.value}-01` : e.target.value);
-                if (d) setAncla(d);
-              }}
-              className={`${CAMPO} sm:w-auto`}
-            />
-            <button type="button" onClick={() => setAncla(new Date())} className={`${BTN_SECUNDARIO} min-h-[44px]`}>
-              {modo === 'mes' ? 'Este mes' : modo === 'semana' ? 'Esta semana' : 'Hoy'}
-            </button>
-          </div>
+          <input
+            type={modo === 'mes' ? 'month' : 'date'}
+            aria-label={modo === 'mes' ? 'Elegir mes' : modo === 'semana' ? 'Elegir un día de la semana' : 'Elegir día'}
+            value={modo === 'mes' ? aTextoFecha(ancla).slice(0, 7) : aTextoFecha(ancla)}
+            onChange={(e) => {
+              const d = desdeTextoFecha(modo === 'mes' ? `${e.target.value}-01` : e.target.value);
+              if (d) setAncla(d);
+            }}
+            className={`${CAMPO} w-auto`}
+          />
         )}
-
-        <p className="mt-4 font-manrope text-sm text-stone-700">
+        <p className="basis-full font-manrope text-sm text-stone-700">
+          {modo !== 'todo' && <span className="capitalize">{etiquetaPeriodo(modo, ancla)}: </span>}
           <strong className="text-stone-900">{delPeriodo.length}</strong> {delPeriodo.length === 1 ? 'cotización' : 'cotizaciones'}
-          {modo === 'todo' ? ' en total' : ' en este período'}
+          {modo === 'todo' ? ' en total' : ''}
         </p>
-
-        {porMes.length > 0 && (
-          <div className="mt-3">
-            <p className="mb-2 font-manrope text-xs font-bold uppercase tracking-wider text-stone-500">Cuántas hubo en cada mes</p>
-            <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
-              {porMes.map((m) => {
-                const activo = mesActivo === m.mes.getTime();
-                return (
-                  <button
-                    key={m.clave}
-                    type="button"
-                    onClick={() => elegirMes(m.mes)}
-                    className={`shrink-0 rounded-lg border px-3 py-2 text-left font-manrope transition-colors ${
-                      activo ? 'border-stone-900 bg-stone-900 text-white' : 'border-stone-300 bg-white text-stone-800 hover:bg-stone-50'
-                    }`}
-                  >
-                    <span className="block text-xs capitalize">{nombreMes(m.mes)}</span>
-                    <span className="block text-lg font-bold leading-tight">{m.cantidad}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        )}
       </div>
 
       <div className="-mx-4 mb-5 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
