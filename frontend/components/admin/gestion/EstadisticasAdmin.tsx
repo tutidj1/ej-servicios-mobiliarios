@@ -60,7 +60,7 @@ export default function EstadisticasAdmin({ onIrAPrecios }: { onIrAPrecios?: () 
     setAviso(null);
     const [cot, cli, ev] = await Promise.all([
       supabase.from('cotizaciones').select('id, created_at, estado, fecha_evento, nombre, telefono, whatsapp').order('created_at', { ascending: false }).limit(3000),
-      supabase.from('clientes').select('nombre_apellido, telefono, lead_id, eventos(estado, fecha_evento, created_at)').limit(5000),
+      supabase.from('clientes').select('nombre_apellido, telefono, lead_id, eventos(id, estado, fecha_evento, created_at)').limit(5000),
       supabase.from('eventos').select('id, created_at, estado, flete_cobrado').order('created_at', { ascending: false }).limit(3000),
     ]);
     const fallo = cot.error || cli.error || ev.error;
@@ -80,6 +80,11 @@ export default function EstadisticasAdmin({ onIrAPrecios }: { onIrAPrecios?: () 
     const cotizaciones = ((cot.data as (CotizacionBase & { nombre: string | null; telefono: string | null; whatsapp: string | null })[]) ?? []);
     const cruce = emparejarCotizaciones(cotizaciones, clientes);
     for (const c of Object.values(cruce)) estadosPorCotizacion[c.cotizacionId] = c.estados;
+
+    // Eventos que nacieron de una cotización web (convertidos, o armados a mano pero emparejados). Los que cerró la mamá por mensaje, Instagram, etc. quedan afuera.
+    const idsWeb = new Set<string>();
+    for (const c of clientes) if (c.lead_id) for (const e of c.eventos ?? []) if (e.id) idsWeb.add(e.id);
+    for (const c of Object.values(cruce)) for (const id of c.eventoIds) idsWeb.add(id);
 
     // Monto de cada presupuesto: artículos (cantidad × precio) + flete cobrado
     const eventos = (ev.data as { id: string; created_at: string; estado: EstadoEvento; flete_cobrado: number | null }[]) ?? [];
@@ -101,7 +106,7 @@ export default function EstadisticasAdmin({ onIrAPrecios }: { onIrAPrecios?: () 
       cotizaciones,
       coincidencias: Object.values(cruce),
       estadosPorCotizacion,
-      presupuestos: eventos.map((e) => ({ id: e.id, created_at: e.created_at, estado: e.estado, total: (sumaLineas.get(e.id) ?? 0) + Number(e.flete_cobrado || 0) })),
+      presupuestos: eventos.filter((e) => idsWeb.has(e.id)).map((e) => ({ id: e.id, created_at: e.created_at, estado: e.estado, total: (sumaLineas.get(e.id) ?? 0) + Number(e.flete_cobrado || 0) })),
     });
     setCargando(false);
   }, []);
@@ -122,7 +127,7 @@ export default function EstadisticasAdmin({ onIrAPrecios }: { onIrAPrecios?: () 
     <div>
       <Encabezado
         titulo="Estadísticas"
-        descripcion="De las cotizaciones y presupuestos de cada mes, cuántos se cierran. Sirve para ver en qué se está fallando."
+        descripcion="De las cotizaciones que llegan por la web, cuántas se cierran cada mes. Sirve para ver en qué se está fallando."
         accion={
           <button type="button" onClick={cargar} disabled={cargando} className={BTN_SECUNDARIO}>
             <RefreshCw size={16} className={cargando ? 'animate-spin' : ''} /> {cargando ? 'Actualizando…' : 'Actualizar'}
@@ -210,10 +215,10 @@ export default function EstadisticasAdmin({ onIrAPrecios }: { onIrAPrecios?: () 
           <section className={TARJETA}>
             <h2 className="text-xl text-stone-900">Presupuestos cerrados y precio</h2>
             <p className="mb-4 mt-1 font-manrope text-sm text-stone-600">
-              Todos los presupuestos armados en el panel, por mes de creación. Cerrado = confirmado, entregado o devuelto. El monto es lo cargado en el presupuesto (artículos más flete).
+              Solo los presupuestos que salieron de una cotización de la web (convertidos o emparejados). Los que se cerraron por mensaje, Instagram o Facebook no entran. Por mes de creación. Cerrado = confirmado, entregado o devuelto. El monto es lo cargado en el presupuesto (artículos más flete).
             </p>
             <Leyenda items={[{ color: 'bg-emerald-600', texto: 'Cerrados' }, { color: 'bg-red-300', texto: 'Cancelados' }, { color: 'bg-amber-300', texto: 'Siguen abiertos' }]} />
-            {presupuestos.length === 0 && <p className="font-manrope text-sm text-stone-600">Todavía no hay presupuestos.</p>}
+            {presupuestos.length === 0 && <p className="font-manrope text-sm text-stone-600">Todavía no hay presupuestos de cotizaciones web.</p>}
             <ul className="space-y-5">
               {presupuestos.map((m) => (
                 <li key={m.clave}>
