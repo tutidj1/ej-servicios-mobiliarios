@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import { faqs as faqsHome } from '@/lib/faq';
 
@@ -52,26 +51,23 @@ const FAQ: React.FC<{ preguntas?: Pregunta[] }> = ({ preguntas }) => {
                   >
                     {faq.question}
                   </span>
-                  <motion.div
-                    animate={{ rotate: isOpen ? 180 : 0 }}
-                    transition={{ duration: 0.25 }}
-                    className="flex-shrink-0 w-6 h-6 flex items-center justify-center border border-gris-borde text-negro-carbon"
+                  <div
+                    className={`flex-shrink-0 w-6 h-6 flex items-center justify-center border border-gris-borde text-negro-carbon transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
                   >
                     <ChevronDown size={14} strokeWidth={2.5} />
-                  </motion.div>
+                  </div>
                 </button>
 
                 {/* La respuesta siempre está en el HTML (Google la lee aunque el acordeón esté cerrado);
-                    solo se pliega visualmente con una transición de CSS. */}
+                    solo se pliega visualmente. Se abre y se cierra de golpe (el alto no se anima: animarlo recalcula toda la página
+                    en cada cuadro y en el celular se trababa) y el texto aparece con un fundido corto. */}
                 <div
                   id={`faq-panel-${index}`}
                   role="region"
                   aria-labelledby={`faq-btn-${index}`}
-                  className={`grid transition-all duration-300 ease-in-out ${
-                    isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-                  }`}
+                  className={`grid ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
                 >
-                  <div className="overflow-hidden" aria-hidden={!isOpen}>
+                  <div className={`overflow-hidden transition-opacity duration-200 ${isOpen ? 'opacity-100' : 'opacity-0'}`} aria-hidden={!isOpen}>
                     <p className="font-manrope text-sm text-gris-suave leading-relaxed pb-5 pr-10">
                       {faq.answer}
                     </p>
