@@ -12,6 +12,7 @@ import {
   nombreDeClave,
   presupuestosPorMes,
 } from '@/lib/gestion/conversion';
+import { type Coincidencia, type ClienteParaCruce, emparejarCotizaciones } from '@/lib/gestion/cruce';
 import { mensajeError } from '@/lib/gestion/tipos';
 import { type Aviso, BTN_SECUNDARIO, TARJETA } from '../estilos';
 import { Encabezado, Mensaje } from '../ui';
@@ -22,6 +23,7 @@ interface Datos {
   cotizaciones: CotizacionBase[];
   estadosPorCotizacion: Record<string, EstadoEvento[]>;
   presupuestos: PresupuestoBase[];
+  coincidencias: Coincidencia[];
 }
 
 /** Barra apilada: cerradas (verde), perdidas (rojo claro) y abiertas (ámbar). */
@@ -57,8 +59,8 @@ export default function EstadisticasAdmin({ onIrAPrecios }: { onIrAPrecios?: () 
     setCargando(true);
     setAviso(null);
     const [cot, cli, ev] = await Promise.all([
-      supabase.from('cotizaciones').select('id, created_at, estado, fecha_evento').order('created_at', { ascending: false }).limit(3000),
-      supabase.from('clientes').select('lead_id, eventos(estado)').not('lead_id', 'is', null).limit(3000),
+      supabase.from('cotizaciones').select('id, created_at, estado, fecha_evento, nombre, telefono, whatsapp').order('created_at', { ascending: false }).limit(3000),
+      supabase.from('clientes').select('nombre_apellido, telefono, lead_id, eventos(estado, fecha_evento, created_at)').limit(5000),
       supabase.from('eventos').select('id, created_at, estado, flete_cobrado').order('created_at', { ascending: false }).limit(3000),
     ]);
     const fallo = cot.error || cli.error || ev.error;
@@ -69,9 +71,15 @@ export default function EstadisticasAdmin({ onIrAPrecios }: { onIrAPrecios?: () 
     }
 
     const estadosPorCotizacion: Record<string, EstadoEvento[]> = {};
-    for (const c of (cli.data as unknown as { lead_id: string; eventos: { estado: EstadoEvento }[] }[]) ?? []) {
+    const clientes = (cli.data as unknown as ClienteParaCruce[]) ?? [];
+    for (const c of clientes) {
+      if (!c.lead_id) continue;
       estadosPorCotizacion[c.lead_id] = [...(estadosPorCotizacion[c.lead_id] ?? []), ...(c.eventos ?? []).map((e) => e.estado)];
     }
+    // Eventos armados a mano (sin "Convertir en evento") que coinciden con una cotización por teléfono o nombre
+    const cotizaciones = ((cot.data as (CotizacionBase & { nombre: string | null; telefono: string | null; whatsapp: string | null })[]) ?? []);
+    const cruce = emparejarCotizaciones(cotizaciones, clientes);
+    for (const c of Object.values(cruce)) estadosPorCotizacion[c.cotizacionId] = c.estados;
 
     // Monto de cada presupuesto: artículos (cantidad × precio) + flete cobrado
     const eventos = (ev.data as { id: string; created_at: string; estado: EstadoEvento; flete_cobrado: number | null }[]) ?? [];
@@ -90,7 +98,8 @@ export default function EstadisticasAdmin({ onIrAPrecios }: { onIrAPrecios?: () 
     }
 
     setDatos({
-      cotizaciones: (cot.data as CotizacionBase[]) ?? [],
+      cotizaciones,
+      coincidencias: Object.values(cruce),
       estadosPorCotizacion,
       presupuestos: eventos.map((e) => ({ id: e.id, created_at: e.created_at, estado: e.estado, total: (sumaLineas.get(e.id) ?? 0) + Number(e.flete_cobrado || 0) })),
     });
@@ -151,6 +160,24 @@ export default function EstadisticasAdmin({ onIrAPrecios }: { onIrAPrecios?: () 
                 </li>
               ))}
             </ul>
+            {datos.coincidencias.length > 0 && (
+              <details className="mt-4 rounded-xl bg-emerald-50 p-3 font-manrope text-xs leading-relaxed text-emerald-900">
+                <summary className="cursor-pointer font-semibold">
+                  {datos.coincidencias.length} {datos.coincidencias.length === 1 ? 'cotización coincide' : 'cotizaciones coinciden'} con eventos cargados a mano (tocá para revisar)
+                </summary>
+                <p className="mt-2">Se emparejaron por teléfono o nombre porque el evento no se armó con “Convertir en evento”. Ya se cuentan como cerradas si el evento está confirmado.</p>
+                <ul className="mt-2 space-y-1">
+                  {datos.coincidencias.map((c) => {
+                    const q = datos.cotizaciones.find((x) => x.id === c.cotizacionId) as (CotizacionBase & { nombre?: string | null }) | undefined;
+                    return (
+                      <li key={c.cotizacionId}>
+                        <strong>{q?.nombre || 'Cotización'}</strong> ↔ {c.cliente} · {c.motivo} · evento: {c.estados.join(', ')}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </details>
+            )}
             <p className="mt-4 rounded-xl bg-stone-50 p-3 font-manrope text-xs leading-relaxed text-stone-600">
               Un mes reciente puede mostrar pocas cerradas porque todavía hay cotizaciones abiertas. Para que esta cuenta sea fiel, hay que ir cambiando el estado de cada cotización (contactado, confirmado, cancelado) en la sección Cotizaciones web.
             </p>
