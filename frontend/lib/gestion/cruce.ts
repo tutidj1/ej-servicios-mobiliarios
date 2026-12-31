@@ -16,13 +16,14 @@ export interface ClienteParaCruce {
   nombre_apellido: string | null;
   telefono: string | null;
   lead_id: string | null;
-  eventos: { estado: EstadoEvento; fecha_evento: string; created_at?: string }[];
+  eventos: { id?: string; estado: EstadoEvento; fecha_evento: string; created_at?: string }[];
 }
 
 export interface Coincidencia {
   cotizacionId: string;
   cliente: string;
   estados: EstadoEvento[];
+  eventoIds: string[];
   motivo: string;
 }
 
@@ -78,6 +79,7 @@ export function emparejarCotizaciones(cotizaciones: CotizacionParaCruce[], clien
         cotizacionId: q.id,
         cliente: previo ? previo.cliente : c.nombre_apellido || 'Cliente',
         estados: [...(previo?.estados ?? []), ...eventos.map((e) => e.estado)],
+        eventoIds: [...(previo?.eventoIds ?? []), ...eventos.map((e) => e.id).filter((x): x is string => !!x)],
         motivo: previo ? previo.motivo : motivo,
       };
     }
