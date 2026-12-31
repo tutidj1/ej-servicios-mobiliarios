@@ -48,7 +48,7 @@ export default function Hero({ banner, onOpenCotizar }: HeroProps) {
           transition={{ duration: 0.6 }}
           className="font-manrope text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-acento-amarillo mb-6 block"
         >
-          Alquiler de Mobiliario para Eventos · Santa Fe
+          Alquiler de Mobiliario y Enseres para Eventos · Santa Fe
         </motion.span>
 
         {/* Título Principal */}
@@ -60,7 +60,7 @@ export default function Hero({ banner, onOpenCotizar }: HeroProps) {
           className="font-playfair text-5xl sm:text-7xl md:text-8xl font-bold tracking-tight text-blanco-puro mb-6 leading-[1.1]"
         >
           {banner.titulo}
-          <span className="sr-only"> — alquiler de sillas, tablones, vajilla y mantelería para eventos en Santa Fe</span>
+          <span className="sr-only"> — alquiler de enseres, sillas, tablones, vajilla y mantelería para fiestas y eventos en Santa Fe</span>
         </motion.h1>
 
         {/* Subtítulo descriptivo */}

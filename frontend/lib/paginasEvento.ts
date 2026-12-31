@@ -31,9 +31,9 @@ export interface PaginaEvento {
 export const paginasEvento: PaginaEvento[] = [
   {
     slug: 'alquiler-para-casamientos-santa-fe',
-    title: 'Alquiler para casamientos en Santa Fe | EJ',
+    title: 'Alquiler de enseres para casamientos en Santa Fe | EJ',
     description:
-      'Sillas, tablones, vajilla, copas y mantelería para tu casamiento en Santa Fe. Entrega, retiro y lavado. Consultá disponibilidad por WhatsApp.',
+      'Alquiler de enseres para tu casamiento en Santa Fe: sillas, tablones, vajilla, copas y mantelería. Entrega, retiro y lavado. Consultá por WhatsApp.',
     h1: 'Alquiler para casamientos en Santa Fe',
     nombreCorto: 'Casamientos',
     actualizado: '2026-11-06',
@@ -44,11 +44,11 @@ export const paginasEvento: PaginaEvento[] = [
         titulo: 'Lo que suele hacer falta en un casamiento',
         parrafos: [
           'Los casamientos tienen más momentos de servicio que otras fiestas: la recepción, la cena, el brindis y la mesa dulce. Por eso conviene pensar el pedido por etapas. Para la cena se necesita un plato principal, cubiertos y copa de vino o agua por invitado. Para el brindis, copas de champagne. Para la mesa dulce, platos de postre, cucharas, tazas de té con su platillo y algún accesorio como la azucarera o la tetera.',
-          'Si vas a armar mesas largas, los tablones con caballetes se visten con mantelería blanca o negra y servilletas de tela, y la mesa queda pareja de punta a punta. Si preferís otra distribución, contanos cómo la imaginás y armamos el pedido a medida.',
+          'Si vas a armar mesas largas, los tablones con caballetes se visten con mantelería blanca o negra y servilletas de tela, y la mesa queda pareja de punta a punta. Si preferís otra distribución, contanos cómo la imaginás y preparamos el pedido a medida.',
         ],
       },
       {
-        titulo: 'Cómo armamos el pedido',
+        titulo: 'Cómo preparamos tu pedido',
         parrafos: [
           'Escribinos por WhatsApp con la fecha, el lugar y la cantidad de invitados. Con esos tres datos te decimos qué hay disponible y te pasamos la cotización. Podés pedir solo algunas piezas o el servicio completo: no hay cantidad mínima. Las cantidades quedan sujetas a disponibilidad para tu fecha, y en temporada de casamientos conviene consultar con tiempo.',
           'Antes de la entrega firmamos un contrato de alquiler que detalla cada artículo, para que los dos sepamos exactamente qué se lleva y qué se devuelve.',
@@ -85,9 +85,9 @@ export const paginasEvento: PaginaEvento[] = [
   },
   {
     slug: 'alquiler-para-cumpleanos-santa-fe',
-    title: 'Alquiler para cumpleaños en Santa Fe | EJ',
+    title: 'Alquiler de enseres para cumpleaños en Santa Fe | EJ',
     description:
-      'Alquilá sillas, tablones, vajilla y mantelería para tu cumpleaños en Santa Fe, de pocas piezas a mesas grandes. Cotizá por WhatsApp.',
+      'Alquiler de enseres para tu cumpleaños en Santa Fe: sillas, tablones, vajilla y mantelería, de pocas piezas a mesas grandes. Cotizá por WhatsApp.',
     h1: 'Alquiler para cumpleaños en Santa Fe',
     nombreCorto: 'Cumpleaños',
     actualizado: '2026-11-06',
@@ -97,7 +97,7 @@ export const paginasEvento: PaginaEvento[] = [
       {
         titulo: 'Para cumpleaños chicos y grandes',
         parrafos: [
-          'No todos los cumpleaños necesitan lo mismo. Si invitás a diez personas, quizás solo te faltan sillas y platos. Si es una reunión grande en el patio, tal vez necesites tablones con caballetes para armar una mesa larga y mantelería para vestirla. Por eso no pedimos una cantidad mínima: armamos el pedido con lo que realmente te hace falta.',
+          'No todos los cumpleaños necesitan lo mismo. Si invitás a diez personas, quizás solo te faltan sillas y platos. Si es una reunión grande en el patio, tal vez necesites tablones con caballetes para armar una mesa larga y mantelería para vestirla. Por eso no pedimos una cantidad mínima: preparamos el pedido con lo que realmente te hace falta.',
           'Para la mesa dulce o la merienda tenemos platos de postre, cucharas de postre, tazas de té con platillo, cucharitas y accesorios como la azucarera. Para las bebidas, copas de vino o agua y un frasco dispenser de vidrio para el jugo.',
         ],
       },
@@ -120,7 +120,7 @@ export const paginasEvento: PaginaEvento[] = [
       {
         question: '¿Puedo alquilar solo unas pocas sillas para un cumpleaños en casa?',
         answer:
-          'Sí. No hay cantidad mínima: podés pedir desde unas pocas piezas hasta un montaje grande, según lo que necesites.',
+          'Sí. No hay cantidad mínima: podés pedir desde unas pocas piezas hasta un pedido grande, según lo que necesites.',
       },
       {
         question: '¿Hasta cuándo puedo reservar?',
@@ -173,7 +173,7 @@ export const paginasEvento: PaginaEvento[] = [
       {
         question: '¿Alquilan para fiestas de 15 con muchos invitados?',
         answer:
-          'Sí, armamos desde pedidos chicos hasta montajes grandes. La cantidad final depende de la disponibilidad para tu fecha, así que conviene consultarnos con tiempo.',
+          'Sí, atendemos desde pedidos chicos hasta pedidos grandes. La cantidad final depende de la disponibilidad para tu fecha, así que conviene consultarnos con tiempo.',
       },
       {
         question: '¿Qué pasa si la cantidad de invitados cambia?',
@@ -203,14 +203,14 @@ export const paginasEvento: PaginaEvento[] = [
       {
         titulo: 'Mobiliario para reuniones y celebraciones',
         parrafos: [
-          'Los eventos corporativos tienen formatos muy distintos. Una capacitación pide filas de sillas y alguna mesa de apoyo; un almuerzo de fin de año pide mesas servidas con vajilla completa; un desayuno o una merienda de trabajo pide tazas, platos de postre y una mesa bien vestida. Contanos el formato y armamos el pedido con las piezas que corresponden.',
+          'Los eventos corporativos tienen formatos muy distintos. Una capacitación pide filas de sillas y alguna mesa de apoyo; un almuerzo de fin de año pide mesas servidas con vajilla completa; un desayuno o una merienda de trabajo pide tazas, platos de postre y una mesa bien vestida. Contanos el formato y preparamos el pedido con las piezas que corresponden.',
           'Con los tablones y caballetes se pueden armar mesas largas de buffet o de trabajo, y la mantelería blanca o negra les da una terminación prolija. Para el servicio tenemos bandejas de mozo, ensaladera, frapera y hielera con pinza.',
         ],
       },
       {
         titulo: 'Coordinación y tiempos',
         parrafos: [
-          'En un evento de empresa los horarios importan. Al cotizar te preguntamos la fecha, el lugar, el horario de armado y la cantidad de personas, y coordinamos la entrega y el retiro para que el mobiliario esté antes de que lleguen los asistentes. Todo queda sujeto a disponibilidad para la fecha, y en épocas de cierres de año conviene consultar con anticipación.',
+          'En un evento de empresa los horarios importan. Al cotizar te preguntamos la fecha, el lugar, el horario de entrega y la cantidad de personas, y coordinamos la entrega y el retiro para que el mobiliario esté antes de que lleguen los asistentes. Todo queda sujeto a disponibilidad para la fecha, y en épocas de cierres de año conviene consultar con anticipación.',
           'Firmamos un contrato de alquiler con el detalle de cada artículo entregado, que sirve como constancia para ambas partes.',
         ],
       },

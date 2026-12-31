@@ -85,7 +85,7 @@ export default function PaginaProductoView({ pagina, productos }: { pagina: Pagi
                     <div className="relative aspect-square">
                       <Image
                         src={p.imagen_url}
-                        alt={p.nombre}
+                        alt={`${p.nombre}, ${pagina.sufijoAlt ?? 'en alquiler en Santa Fe'}`}
                         fill
                         sizes="(max-width: 768px) 50vw, 25vw"
                         className="object-cover"

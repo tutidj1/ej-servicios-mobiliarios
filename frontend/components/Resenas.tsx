@@ -15,7 +15,7 @@ const GoogleG: React.FC<{ size?: number; className?: string }> = ({ size = 20, c
 );
 
 const Resenas: React.FC = () => {
-  // Opiniones reales de la ficha de Google (EJ Servicio Mobiliario). Texto tal cual lo escribió cada cliente.
+  // Opiniones reales de la ficha de Google (EJ Servicios Mobiliarios). Texto tal cual lo escribió cada cliente.
   const reviews = [
     { text: 'Muy bueno salón del galeón. También vajillas y enseres.', author: 'N.G.B servicio gastronomíco' },
     { text: 'Excelente servicio! Me simplificaron el evento, puntualidad y atención muy cálida! Gracias', author: 'Nicolás Darío Quintana' },
@@ -46,7 +46,7 @@ const Resenas: React.FC = () => {
             href={URL_GOOGLE}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Ver la ficha de EJ Servicio Mobiliario en Google: 5,0 de 5, 7 opiniones"
+            aria-label="Ver la ficha de EJ Servicios Mobiliarios en Google: 5,0 de 5, 7 opiniones"
             className="inline-flex items-center gap-3 rounded-full border border-gris-borde bg-blanco-puro px-5 py-2.5 shadow-sm transition-shadow hover:shadow-md"
           >
             <GoogleG size={22} />

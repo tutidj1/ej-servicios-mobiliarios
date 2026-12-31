@@ -4,7 +4,12 @@ export const faqs = [
   {
     question: '¿Qué tipos de eventos equipan?',
     answer:
-      'Alquilamos sillas, tablones, vajilla, cubiertos, cristalería, mantelería y accesorios para casamientos, cumpleaños, cumpleaños de 15, aniversarios, bautismos, comuniones y reuniones familiares en Santa Fe y alrededores cercanos.',
+      'Alquilamos enseres para fiestas: sillas, tablones, vajilla, cubiertos, cristalería, mantelería y accesorios para casamientos, cumpleaños, cumpleaños de 15, aniversarios, bautismos, comuniones y reuniones familiares en Santa Fe y alrededores cercanos.',
+  },
+  {
+    question: '¿Alquilan enseres para fiestas en Santa Fe?',
+    answer:
+      'Sí. Alquilamos enseres para cumpleaños, casamientos, fiestas de 15 años, bautismos y reuniones: sillas, tablones y caballetes, vajilla, cubiertos, copas, mantelería, fraperas y hieleras. Los llevamos y los retiramos, y lavamos la vajilla y la mantelería.',
   },
   {
     question: '¿Con cuánta anticipación debo hacer la reserva?',
@@ -14,7 +19,7 @@ export const faqs = [
   {
     question: '¿Hay cantidad mínima o máxima para alquilar?',
     answer:
-      'No, podés contratar desde pocas piezas hasta montajes grandes según tu necesidad.',
+      'No, podés contratar desde pocas piezas hasta pedidos grandes según tu necesidad.',
   },
   {
     question: '¿Tengo que lavar la vajilla después del evento?',
