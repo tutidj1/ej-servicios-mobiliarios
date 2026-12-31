@@ -131,7 +131,7 @@ export default function Navbar({ onOpenCotizar, cotizarHref, solida = false }: N
             <div className="flex items-center gap-2">
               <img src="/logo/isotipo.png" alt="" className="h-9 w-auto" />
               <span className="font-playfair font-bold text-xs uppercase text-negro-carbon">
-                EJ Mobiliarios
+                EJ Servicios Mobiliarios
               </span>
             </div>
             <button className="text-negro-carbon" onClick={() => setIsOpen(false)} aria-label="Cerrar menú">
