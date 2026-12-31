@@ -15,7 +15,7 @@ export const BANNERS_POR_DEFECTO: Record<string, Banner> = {
     titulo: 'Exclusivo para vos',
     subtitulo: 'Llevamos, traemos y lavamos la vajilla. Vos solo disfrutá tu evento.',
     imagen_url: '/images/evento-jardin.jpg',
-    alt: 'Mesas largas con mantel celeste, sillas blancas y centros de mesa armadas en un jardín para un evento',
+    alt: 'Mesas largas con mantel celeste, sillas blancas y centros de mesa en un jardín, con enseres alquilados para un evento en Santa Fe',
   },
   nosotros: {
     clave: 'nosotros',
@@ -23,7 +23,7 @@ export const BANNERS_POR_DEFECTO: Record<string, Banner> = {
     titulo: null,
     subtitulo: null,
     imagen_url: '/images/evento-galeria.jpg',
-    alt: 'Mesas redondas con mantel negro y sillas blancas armadas en una galería con piso de madera',
+    alt: 'Mesas redondas con mantel negro y sillas blancas en una galería con piso de madera, con vajilla y enseres alquilados para un evento',
   },
 };
 

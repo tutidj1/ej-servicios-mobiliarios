@@ -43,7 +43,7 @@ const Galeria: React.FC = () => {
             Galería de Fotos
           </span>
           <h2 className="font-playfair text-4xl sm:text-5xl font-bold text-negro-carbon mb-6">
-            Eventos que armamos
+            Eventos que equipamos
           </h2>
           <p className="font-manrope text-sm leading-relaxed text-gris-suave">
             Instantáneas reales de mesas vestidas con nuestro mobiliario y vajilla. Una muestra del cuidado y pulcritud de nuestro servicio.

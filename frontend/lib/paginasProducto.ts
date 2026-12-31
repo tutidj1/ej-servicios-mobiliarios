@@ -31,6 +31,8 @@ export interface PaginaProducto {
   filtroFotos: { categorias?: string[]; nombreIncluye?: string[] };
   /** Título de la sección de fotos (por defecto "Lo que te llevamos") */
   tituloFotos?: string;
+  /** Texto que se suma al nombre del producto en el alt de las fotos (por defecto "en alquiler en Santa Fe") */
+  sufijoAlt?: string;
 }
 
 const ENTREGA_COMUN = [
@@ -42,14 +44,14 @@ const ENTREGA_COMUN = [
 export const paginasProducto: PaginaProducto[] = [
   {
     slug: 'alquiler-de-sillas-santa-fe',
-    title: 'Alquiler de sillas para eventos en Santa Fe | EJ',
+    title: 'Alquiler de sillas y enseres para fiestas en Santa Fe | EJ',
     description:
-      'Alquilá sillas de plástico reforzado para casamientos, cumpleaños y 15 años en Santa Fe. Entrega y retiro. Pedí tu cotización por WhatsApp.',
-    h1: 'Alquiler de sillas para eventos en Santa Fe',
+      'Alquilá sillas y enseres para casamientos, cumpleaños y 15 años en Santa Fe. Te las llevamos y las retiramos. Pedí tu cotización por WhatsApp.',
+    h1: 'Alquiler de sillas y enseres para eventos en Santa Fe',
     nombreCorto: 'Sillas',
     actualizado: '2026-11-06',
     intro:
-      'Si estás organizando un casamiento, un cumpleaños de 15 o una reunión familiar en Santa Fe, te alquilamos las sillas y te las llevamos al lugar. Vos nos decís cuántos invitados esperás y armamos el pedido con vos.',
+      'Si estás organizando un casamiento, un cumpleaños de 15 o una reunión familiar en Santa Fe, te alquilamos las sillas y te las llevamos al lugar. Vos nos decís cuántos invitados esperás y preparamos el pedido con vos.',
     incluye: [
       'Sillas blancas de plástico reforzado, apilables y cómodas.',
       'Las podés combinar en el mismo pedido con tablones, caballetes, vajilla y mantelería.',
@@ -85,10 +87,10 @@ export const paginasProducto: PaginaProducto[] = [
   },
   {
     slug: 'alquiler-de-vajilla-santa-fe',
-    title: 'Alquiler de vajilla para eventos en Santa Fe | EJ',
+    title: 'Alquiler de vajilla y enseres para fiestas en Santa Fe | EJ',
     description:
-      'Platos, cubiertos, copas y mantelería para tu evento en Santa Fe. Vajilla lavada y lista, con entrega y retiro. Cotizá por WhatsApp.',
-    h1: 'Alquiler de vajilla para eventos en Santa Fe',
+      'Alquiler de vajilla y enseres en Santa Fe: platos, cubiertos, copas y mantelería lavados y listos, con entrega y retiro. Cotizá por WhatsApp.',
+    h1: 'Alquiler de vajilla y enseres para eventos en Santa Fe',
     nombreCorto: 'Vajilla',
     actualizado: '2026-11-06',
     intro:
@@ -132,9 +134,9 @@ export const paginasProducto: PaginaProducto[] = [
   },
   {
     slug: 'alquiler-de-tablones-santa-fe',
-    title: 'Alquiler de tablones y caballetes en Santa Fe | EJ',
+    title: 'Alquiler de tablones, caballetes y enseres en Santa Fe | EJ',
     description:
-      'Tablones de madera de 220 x 60 cm con caballetes de hierro para tus mesas de evento en Santa Fe. Consultá disponibilidad por WhatsApp.',
+      'Alquiler de tablones de madera de 220 x 60 cm con caballetes y otros enseres para tus mesas de fiesta en Santa Fe. Consultá por WhatsApp.',
     h1: 'Alquiler de tablones y caballetes en Santa Fe',
     nombreCorto: 'Tablones',
     actualizado: '2026-11-06',
@@ -175,9 +177,9 @@ export const paginasProducto: PaginaProducto[] = [
   },
   {
     slug: 'alquiler-de-manteleria-santa-fe',
-    title: 'Alquiler de mantelería en Santa Fe | EJ',
+    title: 'Alquiler de mantelería y enseres en Santa Fe | EJ',
     description:
-      'Mantelería blanca y negra y servilletas de tela para tu evento en Santa Fe. Consultá disponibilidad por WhatsApp.',
+      'Alquiler de mantelería blanca y negra, servilletas de tela y otros enseres para tu fiesta en Santa Fe. Consultá disponibilidad por WhatsApp.',
     h1: 'Alquiler de mantelería para eventos en Santa Fe',
     nombreCorto: 'Mantelería',
     actualizado: '2026-11-15',
@@ -219,6 +221,70 @@ export const paginasProducto: PaginaProducto[] = [
     mensajeWhatsapp:
       'Hola! Quiero consultar por el alquiler de mantelería para un evento en Santa Fe. Fecha: ... Cantidad de invitados: ...',
     filtroFotos: { categorias: ['manteleria'], nombreIncluye: ['mantel', 'servilleta'] },
+  },
+  {
+    slug: 'alquiler-de-enseres-santa-fe',
+    title: 'Alquiler de enseres para fiestas en Santa Fe | EJ',
+    description:
+      'Alquiler de enseres en Santa Fe: sillas, tablones y caballetes, vajilla, cubiertos, copas, mantelería, fraperas y hieleras. Cotizá por WhatsApp.',
+    h1: 'Alquiler de enseres para fiestas en Santa Fe',
+    nombreCorto: 'Enseres',
+    actualizado: '2026-12-31',
+    intro:
+      'Si estás buscando alquiler de enseres para una fiesta en Santa Fe, en EJ Servicios Mobiliarios tenés todo en un solo lugar: sillas, tablones con caballetes, vajilla, cubiertos, copas, mantelería, fraperas y hieleras. Te lo llevamos al lugar del evento, lo retiramos cuando termina y lavamos la vajilla y la mantelería nosotros.',
+    incluye: [
+      'Sillas blancas de plástico reforzado, apilables y cómodas.',
+      'Tablones de madera con caballetes de hierro para mesas largas.',
+      'Vajilla: plato principal, plato de postre, taza de té con platillo, tetera y azucarera.',
+      'Cubiertos de acero inoxidable y copas de vino, agua y champagne.',
+      'Mantelería blanca y negra y servilletas de tela.',
+      'Fraperas y hieleras para mantener las bebidas frías.',
+    ],
+    referencia: [
+      'Sirve para cumpleaños, casamientos, fiestas de 15 años, bautismos y reuniones familiares o de amigos en Santa Fe y alrededores cercanos.',
+      'Podés alquilar solo lo que te falta o resolver todo el evento con un mismo pedido: no hay cantidad mínima. Todo queda sujeto a disponibilidad para tu fecha.',
+    ],
+    entrega: [
+      'No tenés que lavar nada: retiramos la vajilla y la mantelería usadas y las lavamos en nuestras instalaciones.',
+      ...ENTREGA_COMUN,
+    ],
+    preguntas: [
+      {
+        question: '¿Qué son los enseres para fiestas?',
+        answer:
+          'Son todos los elementos que hacen falta para recibir invitados: sillas, mesas o tablones, vajilla, cubiertos, copas y mantelería. En EJ los alquilás sin comprar nada.',
+      },
+      {
+        question: '¿Qué enseres alquilan en Santa Fe?',
+        answer:
+          'Sillas, tablones y caballetes, vajilla, cubiertos, copas, mantelería, fraperas y hieleras, para cumpleaños, casamientos, fiestas de 15 años, bautismos y reuniones.',
+      },
+      {
+        question: '¿Hay cantidad mínima para alquilar?',
+        answer:
+          'No. Podés pedir desde unas pocas piezas hasta lo necesario para un evento grande, según la disponibilidad de tu fecha.',
+      },
+      {
+        question: '¿Tengo que lavar la vajilla y la mantelería?',
+        answer:
+          'No. Retiramos la vajilla y la mantelería usadas y las lavamos nosotros en nuestras instalaciones.',
+      },
+      {
+        question: '¿Llevan y retiran el pedido?',
+        answer:
+          'Sí. El flete es opcional: lo llevamos y lo retiramos en tu domicilio, o si preferís podés retirar el pedido vos.',
+      },
+      {
+        question: '¿Cómo pido una cotización?',
+        answer:
+          'Escribinos por WhatsApp con la fecha, el lugar y la cantidad de invitados, y te respondemos con la cotización.',
+      },
+    ],
+    mensajeWhatsapp:
+      'Hola! Quiero consultar por el alquiler de enseres para una fiesta en Santa Fe. Fecha: ... Cantidad de invitados: ...',
+    filtroFotos: { categorias: ['mobiliario', 'vajilla', 'cubiertos', 'cristaleria', 'manteleria', 'accesorios'] },
+    tituloFotos: 'Enseres que alquilamos',
+    sufijoAlt: 'enseres para alquilar en Santa Fe',
   },
 ];
 
