@@ -33,6 +33,8 @@ export interface PaginaProducto {
   tituloFotos?: string;
   /** Texto que se suma al nombre del producto en el alt de las fotos (por defecto "en alquiler en Santa Fe") */
   sufijoAlt?: string;
+  /** Título del bloque "referencia" (por defecto "Cantidades de referencia") */
+  tituloReferencia?: string;
 }
 
 const ENTREGA_COMUN = [
@@ -195,6 +197,7 @@ export const paginasProducto: PaginaProducto[] = [
       'Podés sumar tablones, sillas y vajilla en el mismo pedido y recibirlo todo junto.',
       'Todo queda sujeto a disponibilidad para la fecha de tu evento: consultanos con tiempo.',
     ],
+    tituloReferencia: 'Cómo pedirla',
     entrega: [
       'La mantelería y las servilletas llegan limpias y listas para armar la mesa.',
       'El lavado corre por nuestra cuenta: retiramos todo después del evento.',
@@ -284,6 +287,7 @@ export const paginasProducto: PaginaProducto[] = [
       'Hola! Quiero consultar por el alquiler de enseres para una fiesta en Santa Fe. Fecha: ... Cantidad de invitados: ...',
     filtroFotos: { categorias: ['mobiliario', 'vajilla', 'cubiertos', 'cristaleria', 'manteleria', 'accesorios'] },
     tituloFotos: 'Enseres que alquilamos',
+    tituloReferencia: 'Para qué eventos sirve',
     sufijoAlt: 'enseres para alquilar en Santa Fe',
   },
 ];
