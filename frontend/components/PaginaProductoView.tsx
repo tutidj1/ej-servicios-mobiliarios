@@ -106,7 +106,7 @@ export default function PaginaProductoView({ pagina, productos }: { pagina: Pagi
           <div className="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-3 gap-10">
             {[
               { titulo: 'Qué incluye', items: pagina.incluye },
-              { titulo: 'Cantidades de referencia', items: pagina.referencia },
+              { titulo: pagina.tituloReferencia ?? 'Cantidades de referencia', items: pagina.referencia },
               { titulo: 'Entrega y retiro', items: pagina.entrega },
             ].map((bloque) => (
               <div key={bloque.titulo}>
